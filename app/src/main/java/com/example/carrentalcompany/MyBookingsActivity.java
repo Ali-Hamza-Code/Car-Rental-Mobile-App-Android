@@ -5,59 +5,75 @@ import android.view.View;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
-
 import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.example.carrentalcompany.adapters.BookingAdapter;
 import com.example.carrentalcompany.helpers.ApiHelper;
 import com.example.carrentalcompany.helpers.SessionManager;
 import com.example.carrentalcompany.models.Booking;
-
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * MyBookingsActivity
- * Shows the user's booking history in a RecyclerView.
- */
+// My Bookings Activity
+// Shows All User Bookings
 public class MyBookingsActivity extends AppCompatActivity {
 
+    // Toolbar
     private Toolbar toolbar;
+
+    // RecyclerView Components
     private RecyclerView bookingsRecycler;
     private BookingAdapter bookingAdapter;
+
+    // Other UI Components
     private SwipeRefreshLayout swipeRefresh;
     private ProgressBar progressBar;
     private TextView emptyView;
 
+    // Session Manager
     private SessionManager sessionManager;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
+        // Call Parent onCreate
         super.onCreate(savedInstanceState);
+
+        // Set Layout
         setContentView(R.layout.activity_my_bookings);
 
+        // Initialize Session Manager
         sessionManager = new SessionManager(this);
 
+        // Initialize Views
         initViews();
+
+        // Setup Toolbar
         setupToolbar();
+
+        // Setup RecyclerView
         setupRecyclerView();
+
+        // Setup Swipe Refresh
         setupListeners();
+
+        // Load Bookings From Server
         loadBookings();
     }
 
-    // Find and cache all views from the XML layout
+    // Link Java Variables With XML Views
     private void initViews() {
+
         toolbar = findViewById(R.id.toolbar);
         bookingsRecycler = findViewById(R.id.bookingsRecycler);
         swipeRefresh = findViewById(R.id.swipeRefresh);
@@ -65,89 +81,134 @@ public class MyBookingsActivity extends AppCompatActivity {
         emptyView = findViewById(R.id.emptyView);
     }
 
-    // Setup toolbar title and back navigation
+    // Setup Toolbar Title And Back Button
     private void setupToolbar() {
+
         setSupportActionBar(toolbar);
+
         if (getSupportActionBar() != null) {
+
+            getSupportActionBar().setTitle("My Bookings");
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle(R.string.my_bookings);
         }
-        toolbar.setNavigationOnClickListener(v -> finish());
+
+        toolbar.setNavigationOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+
+                finish();
+            }
+
+        });
+
     }
 
-    // Setup RecyclerView with LinearLayoutManager + BookingAdapter
+    // Setup RecyclerView And Adapter
     private void setupRecyclerView() {
+
         bookingAdapter = new BookingAdapter(this);
         bookingsRecycler.setLayoutManager(new LinearLayoutManager(this));
         bookingsRecycler.setAdapter(bookingAdapter);
     }
 
-    // Setup SwipeRefresh to reload bookings when user pulls down
+    // Setup Swipe To Refresh
     private void setupListeners() {
-        swipeRefresh.setOnRefreshListener(this::loadBookings);
-        swipeRefresh.setColorSchemeResources(R.color.blue, R.color.orange);
+
+        swipeRefresh.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
+            @Override
+            public void onRefresh() {
+
+                loadBookings();
+            }
+
+        });
+
     }
 
-    //   Load bookings from API (Volley)
-
+    // Load Bookings From API
     private void loadBookings() {
+
         showLoading(true);
 
         String url = ApiHelper.URL_GET_BOOKINGS + "?user_id=" + sessionManager.getUserId();
 
-        JsonObjectRequest request = new JsonObjectRequest(
-                Request.Method.GET,
-                url,
-                null,
-                response -> {
-                    showLoading(false);
+        JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
+                new Response.Listener<JSONObject>() {
 
-                    try {
-                        if (response.getBoolean("success")) {
-                            List<Booking> bookings = parseBookings(response.getJSONArray("bookings"));
+                    @Override
+                    public void onResponse(JSONObject response) {
 
-                            if (bookings.isEmpty()) {
-                                // IMPORTANT: clear adapter so old data doesn't stay in memory
-                                bookingAdapter.setBookings(new ArrayList<>());
-                                showEmptyView(true);
-                            } else {
-                                showEmptyView(false);
-                                bookingAdapter.setBookings(bookings);
+                        showLoading(false);
+
+                        try {
+
+                            if (response.getBoolean("success")) {
+
+                                List<Booking> bookings = parseBookings(response.getJSONArray("bookings"));
+
+                                if (bookings.isEmpty()) {
+
+                                    bookingAdapter.setBookings(new ArrayList<>());
+                                    showEmptyView(true);
+                                }
+
+                                else {
+
+                                    showEmptyView(false);
+                                    bookingAdapter.setBookings(bookings);
+                                }
+
                             }
 
-                        } else {
-                            // success=false => treat as empty and clear old data
+                            else {
+
+                                bookingAdapter.setBookings(new ArrayList<>());
+                                showEmptyView(true);
+                            }
+
+                        }
+
+                        catch (JSONException e) {
+
+                            Toast.makeText(MyBookingsActivity.this, "Server Error", Toast.LENGTH_SHORT).show();
                             bookingAdapter.setBookings(new ArrayList<>());
                             showEmptyView(true);
                         }
 
-                    } catch (JSONException e) {
-                        // parsing/server format error
-                        Toast.makeText(this, R.string.error_server, Toast.LENGTH_SHORT).show();
+                    }
+
+                },
+
+                new Response.ErrorListener() {
+
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+
+                        showLoading(false);
+                        Toast.makeText(MyBookingsActivity.this, "Network Error", Toast.LENGTH_LONG).show();
                         bookingAdapter.setBookings(new ArrayList<>());
                         showEmptyView(true);
                     }
-                },
-                error -> {
-                    showLoading(false);
-                    Toast.makeText(this, R.string.error_network, Toast.LENGTH_LONG).show();
 
-                    // network error => clear old data + show empty
-                    bookingAdapter.setBookings(new ArrayList<>());
-                    showEmptyView(true);
                 }
+
         );
 
         ApiHelper.getInstance(this).addToRequestQueue(request);
     }
 
+    // Convert JSON Array To List<Booking>
     private List<Booking> parseBookings(JSONArray bookingsArray) throws JSONException {
+
         List<Booking> bookings = new ArrayList<>();
 
         for (int i = 0; i < bookingsArray.length(); i++) {
+
             JSONObject json = bookingsArray.getJSONObject(i);
 
             Booking booking = new Booking();
+
             booking.setId(json.getInt("id"));
             booking.setCarId(json.getInt("car_id"));
             booking.setCarName(json.optString("car_name", ""));
@@ -170,14 +231,16 @@ public class MyBookingsActivity extends AppCompatActivity {
         return bookings;
     }
 
-    // Show/Hide loading indicator (progressBar) and stop swipe refresh
+    // Show Or Hide Loading Indicator
     private void showLoading(boolean show) {
+
         swipeRefresh.setRefreshing(false);
         progressBar.setVisibility(show ? View.VISIBLE : View.GONE);
     }
 
-    // Toggle between empty view and recycler view
+    // Show Or Hide Empty View
     private void showEmptyView(boolean show) {
+
         emptyView.setVisibility(show ? View.VISIBLE : View.GONE);
         bookingsRecycler.setVisibility(show ? View.GONE : View.VISIBLE);
     }

@@ -1,18 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="@drawable/background"
     android:orientation="vertical">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/blue"
+        android:background="@drawable/background"
         app:titleTextColor="@color/white"
-        app:navigationIcon="@drawable/ic_back" />
+        app:navigationIcon="@drawable/ic_back"/>
 
     <!-- Balance Card -->
     <androidx.cardview.widget.CardView
@@ -21,7 +23,7 @@
         android:layout_margin="16dp"
         app:cardCornerRadius="16dp"
         app:cardElevation="4dp"
-        app:cardBackgroundColor="@color/blue">
+        android:background="@drawable/background">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -33,10 +35,10 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/current_balance"
-                android:textColor="@color/white"
+                android:text="Current Balance"
+                android:textColor="@color/black"
                 android:alpha="0.8"
-                android:textSize="14sp" />
+                android:textSize="14sp"/>
 
             <TextView
                 android:id="@+id/balanceText"
@@ -44,9 +46,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="$0.00"
-                android:textColor="@color/white"
+                android:textColor="@color/black"
                 android:textSize="40sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"/>
 
             <Button
                 android:id="@+id/topupButton"
@@ -55,9 +57,9 @@
                 android:layout_height="48dp"
                 android:layout_marginTop="16dp"
                 android:paddingHorizontal="32dp"
-                android:text="@string/add_funds"
-                android:textColor="@color/white"
-                app:strokeColor="@color/white" />
+                android:text="Add Funds"
+                android:textColor="@color/black"
+                app:strokeColor="@color/black"/>
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
@@ -67,10 +69,11 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginTop="8dp"
-        android:text="@string/transaction_history"
+        android:layout_gravity="center"
+        android:text="Transaction History"
         android:textColor="@color/text_primary"
         android:textSize="16sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"/>
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -82,23 +85,23 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:padding="16dp" />
+            android:padding="16dp"/>
 
         <ProgressBar
             android:id="@+id/progressBar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:visibility="gone" />
+            android:visibility="gone"/>
 
         <TextView
             android:id="@+id/emptyView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:gravity="center"
-            android:text="@string/no_transactions"
+            android:text="No transactions yet"
             android:textColor="@color/text_secondary"
-            android:visibility="gone" />
+            android:visibility="gone"/>
     </FrameLayout>
 
 </LinearLayout>

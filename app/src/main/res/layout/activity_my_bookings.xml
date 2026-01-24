@@ -12,9 +12,7 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@drawable/background"
-        app:titleTextColor="@color/white"
-        app:navigationIcon="@drawable/ic_back"/>
+        android:background="@drawable/background"/>
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -26,7 +24,7 @@
             android:layout_height="match_parent"
             android:gravity="center"
             android:text="No bookings found"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/black"
             android:textSize="16sp"
             android:visibility="gone"/>
 
@@ -57,7 +55,7 @@
             android:layout_height="match_parent"
             android:gravity="center"
             android:text="No bookings found"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/black"
             android:textSize="16sp"
             android:visibility="gone"/>
 
