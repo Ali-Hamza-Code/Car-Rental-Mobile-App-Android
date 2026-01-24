@@ -6,7 +6,7 @@
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="16dp"
     android:layout_marginVertical="8dp"
-    app:cardBackgroundColor="@color/background_card"
+    app:cardBackgroundColor="@color/background_dark"
     app:cardCornerRadius="16dp"
     app:cardElevation="4dp">
 
@@ -87,7 +87,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:textColor="@color/primary"
+                        android:textColor="@color/blue"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -95,7 +95,7 @@
                     android:id="@+id/carPrice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/accent"
+                    android:textColor="@color/orange"
                     android:textSize="18sp"
                     android:textStyle="bold" />
             </LinearLayout>

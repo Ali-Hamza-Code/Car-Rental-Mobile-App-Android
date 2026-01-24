@@ -81,7 +81,7 @@ public class PaymentActivity extends AppCompatActivity {
         newBalanceText.setText(String.format("$%.2f", newBalance));
 
         if (newBalance < 0) {
-            newBalanceText.setTextColor(getResources().getColor(R.color.error, null));
+            newBalanceText.setTextColor(getResources().getColor(R.color.red, null));
             payButton.setEnabled(false);
             payButton.setText(R.string.insufficient_balance);
         }

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <resources>
     <!-- App -->
-    <string name="app_name">RamallahRentals</string>
-    <string name="app_tagline">Your trusted car rental partner in Ramallah</string>
-    
+    <string name="BrothersForRent">RamallahRentals</string>
+
     <!-- General -->
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>

@@ -84,7 +84,7 @@ public class ManageCarsActivity extends AppCompatActivity implements CarAdapter.
 
     private void setupListeners() {
         swipeRefresh.setOnRefreshListener(this::loadCars);
-        swipeRefresh.setColorSchemeResources(R.color.primary, R.color.accent);
+        swipeRefresh.setColorSchemeResources(R.color.blue, R.color.orange);
 
         fab.setOnClickListener(v -> startActivity(new Intent(this, AddEditCarActivity.class)));
     }

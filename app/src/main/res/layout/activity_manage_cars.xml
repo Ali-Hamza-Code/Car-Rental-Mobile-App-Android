@@ -14,7 +14,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@color/primary"
+            android:background="@color/blue"
             app:titleTextColor="@color/white"
             app:navigationIcon="@drawable/ic_back" />
 
@@ -62,6 +62,6 @@
         android:layout_margin="16dp"
         android:src="@drawable/ic_add"
         android:tint="@color/white"
-        app:backgroundTint="@color/accent" />
+        app:backgroundTint="@color/orange" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

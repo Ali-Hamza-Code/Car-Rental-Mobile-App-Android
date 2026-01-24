@@ -3,70 +3,85 @@ package com.example.carrentalcompany;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
-import android.os.Looper;
-import android.view.animation.Animation;
-import android.view.animation.AnimationUtils;
-import android.widget.ImageView;
-import android.widget.TextView;
-
 import androidx.appcompat.app.AppCompatActivity;
-
 import com.example.carrentalcompany.helpers.SessionManager;
 
-/**
- * Splash screen activity - displays app logo and checks login status
- */
+// Splash Screen Activity
+// Displays App Logo And Decides Which Screen To Open
 public class SplashActivity extends AppCompatActivity {
 
-    private static final int SPLASH_DELAY = 2000; // 2 seconds
+    // Splash Screen Delay Time (2 Seconds)
+    private static final int SPLASH_DELAY = 2000;
+
+    // Session Manager To Check Login Status
     private SessionManager sessionManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
+        // Call Parent Oncreate Method
         super.onCreate(savedInstanceState);
+
+        // Set Splash Screen Layout
         setContentView(R.layout.activity_splash);
 
+        // Initialize Session Manager
         sessionManager = new SessionManager(this);
 
-        // Animate elements
-        ImageView logoImage = findViewById(R.id.logoImage);
-        TextView appName = findViewById(R.id.appName);
-        TextView tagline = findViewById(R.id.tagline);
+        // Create Handler To Delay Navigation
+        Handler handler = new Handler();
 
-        Animation fadeIn = AnimationUtils.loadAnimation(this, android.R.anim.fade_in);
-        fadeIn.setDuration(1000);
+        // Delay For SPLASH_DELAY Then Navigate
+        handler.postDelayed(new Runnable() {
 
-        logoImage.startAnimation(fadeIn);
-        appName.startAnimation(fadeIn);
-        tagline.startAnimation(fadeIn);
+            @Override
+            public void run() {
 
-        // Navigate after delay
-        new Handler(Looper.getMainLooper()).postDelayed(this::navigateToNextScreen, SPLASH_DELAY);
+                navigateToNextScreen();
+            }
+
+        }, SPLASH_DELAY);
     }
 
+    // Decide Which Screen To Open After Splash
     private void navigateToNextScreen() {
+
+        // Intent Object For Navigation
         Intent intent;
 
+        // Check If User Is Logged In
         if (sessionManager.isLoggedIn()) {
-            // Navigate based on user role
+
+            // Get User Role From Session
             String role = sessionManager.getRole();
-            switch (role) {
-                case "manager":
-                    intent = new Intent(this, ManagerDashboardActivity.class);
-                    break;
-                case "employee":
-                    intent = new Intent(this, EmployeeDashboardActivity.class);
-                    break;
-                default:
-                    intent = new Intent(this, CustomerHomeActivity.class);
-                    break;
+
+            // Navigate Based On User Role
+            if (role.equals("manager")) {
+
+                // Open Manager Dashboard
+                intent = new Intent(SplashActivity.this, ManagerDashboardActivity.class);
             }
-        } else {
-            // Go to login
-            intent = new Intent(this, MainActivity.class);
+            else if (role.equals("employee")) {
+
+                // Open Employee Dashboard
+                intent = new Intent(SplashActivity.this, EmployeeDashboardActivity.class);
+            }
+            else {
+
+                // Open Customer Home Screen
+                intent = new Intent(SplashActivity.this, CustomerHomeActivity.class);
+            }
+        }
+        else {
+
+            // User Not Logged In, Go To Login Screen
+            intent = new Intent(SplashActivity.this, MainActivity.class);
         }
 
+        // Start Selected Activity
         startActivity(intent);
+
+        // Close Splash Screen
         finish();
     }
 }

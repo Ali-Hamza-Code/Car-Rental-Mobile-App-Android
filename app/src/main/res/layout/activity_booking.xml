@@ -10,7 +10,7 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/primary"
+        android:background="@color/blue"
         app:titleTextColor="@color/white"
         app:navigationIcon="@drawable/ic_back" />
 
@@ -227,7 +227,7 @@
                 android:layout_marginTop="16dp"
                 app:cardCornerRadius="12dp"
                 app:cardElevation="2dp"
-                app:cardBackgroundColor="@color/primary_light">
+                app:cardBackgroundColor="@color/blue_light">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -290,7 +290,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/background_card"
+        android:background="@color/background_dark"
         android:elevation="8dp"
         android:orientation="vertical"
         android:padding="16dp">

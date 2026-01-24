@@ -79,7 +79,7 @@ public class MyBookingsActivity extends AppCompatActivity {
 
     private void setupListeners() {
         swipeRefresh.setOnRefreshListener(this::loadBookings);
-        swipeRefresh.setColorSchemeResources(R.color.primary, R.color.accent);
+        swipeRefresh.setColorSchemeResources(R.color.blue, R.color.orange);
     }
 
     private void loadBookings() {

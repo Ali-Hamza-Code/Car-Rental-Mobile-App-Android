@@ -84,7 +84,7 @@ public class BrowseCarsActivity extends AppCompatActivity implements CarAdapter.
 
     private void setupListeners() {
         swipeRefresh.setOnRefreshListener(this::loadCars);
-        swipeRefresh.setColorSchemeResources(R.color.primary, R.color.accent);
+        swipeRefresh.setColorSchemeResources(R.color.blue, R.color.orange);
 
         typeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override

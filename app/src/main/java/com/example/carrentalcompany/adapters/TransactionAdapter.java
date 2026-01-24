@@ -80,7 +80,7 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
                 amountText.setTextColor(context.getResources().getColor(R.color.success, null));
             } else {
                 amountText.setText(String.format("-$%.2f", amount));
-                amountText.setTextColor(context.getResources().getColor(R.color.error, null));
+                amountText.setTextColor(context.getResources().getColor(R.color.red, null));
             }
         }
     }

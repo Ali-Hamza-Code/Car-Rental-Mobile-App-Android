@@ -2,7 +2,6 @@ package com.example.carrentalcompany;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Patterns;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -10,45 +9,70 @@ import android.widget.ProgressBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
-
 import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.example.carrentalcompany.helpers.ApiHelper;
 import com.example.carrentalcompany.helpers.SessionManager;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
-
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/**
- * Register Activity - User registration with role selection
- */
+// Register Activity
+// Handles New User Registration
 public class RegisterActivity extends AppCompatActivity {
 
-    private TextInputLayout nameLayout, emailLayout, phoneLayout, passwordLayout, confirmPasswordLayout;
-    private TextInputEditText nameInput, emailInput, phoneInput, passwordInput, confirmPasswordInput;
+    // Input Layouts
+    private TextInputLayout nameLayout;
+    private TextInputLayout emailLayout;
+    private TextInputLayout phoneLayout;
+    private TextInputLayout passwordLayout;
+    private TextInputLayout confirmPasswordLayout;
+
+    // Input Fields
+    private TextInputEditText nameInput;
+    private TextInputEditText emailInput;
+    private TextInputEditText phoneInput;
+    private TextInputEditText passwordInput;
+    private TextInputEditText confirmPasswordInput;
+
+    // Other UI Components
     private Spinner roleSpinner;
     private Button registerButton;
     private TextView loginLink;
     private ProgressBar progressBar;
+
+    // Session Manager
     private SessionManager sessionManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
+        // Call Parent Oncreate Method
         super.onCreate(savedInstanceState);
+
+        // Set Register Layout
         setContentView(R.layout.activity_register);
 
+        // Initialize Session Manager
         sessionManager = new SessionManager(this);
 
+        // Initialize Views
         initViews();
+
+        // Setup Role Spinner
         setupSpinner();
+
+        // Setup Click Listeners
         setupListeners();
     }
 
+    // Initialize All UI Components
     private void initViews() {
+
         nameLayout = findViewById(R.id.nameLayout);
         emailLayout = findViewById(R.id.emailLayout);
         phoneLayout = findViewById(R.id.phoneLayout);
@@ -67,173 +91,249 @@ public class RegisterActivity extends AppCompatActivity {
         progressBar = findViewById(R.id.progressBar);
     }
 
+    // Setup Spinner With User Roles
     private void setupSpinner() {
-        String[] roles = {
-                getString(R.string.role_customer),
-                getString(R.string.role_employee),
-                getString(R.string.role_manager)
-        };
 
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_spinner_item,
-                roles);
+        String[] roles = {"Customer", "Employee", "Manager"};
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, roles);
+
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         roleSpinner.setAdapter(adapter);
     }
 
+    // Setup Button And Text Click Listeners
     private void setupListeners() {
-        registerButton.setOnClickListener(v -> attemptRegister());
 
-        loginLink.setOnClickListener(v -> {
-            finish();
+        // Register Button Click
+        registerButton.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+
+                attemptRegister();
+            }
+        });
+
+        // Login Link Click
+        loginLink.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+
+                finish();
+            }
         });
     }
 
+    // Validate Input And Start Registration
     private void attemptRegister() {
-        // Reset errors
+
+        // Clear Previous Errors
         nameLayout.setError(null);
         emailLayout.setError(null);
         phoneLayout.setError(null);
         passwordLayout.setError(null);
         confirmPasswordLayout.setError(null);
 
+        // Get Input Values
         String name = nameInput.getText().toString().trim();
         String email = emailInput.getText().toString().trim();
         String phone = phoneInput.getText().toString().trim();
         String password = passwordInput.getText().toString().trim();
         String confirmPassword = confirmPasswordInput.getText().toString().trim();
 
-        // Validate
-        if (name.isEmpty()) {
-            nameLayout.setError(getString(R.string.error_name_required));
+        // Simple Validation
+        if (name.equals("")) {
+
+            nameLayout.setError("Name is required");
             return;
         }
 
-        if (email.isEmpty()) {
-            emailLayout.setError(getString(R.string.error_email_required));
+        if (email.equals("")) {
+
+            emailLayout.setError("Email is required");
             return;
         }
 
-        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            emailLayout.setError(getString(R.string.error_email_invalid));
+        if (phone.equals("")) {
+
+            phoneLayout.setError("Phone number is required");
             return;
         }
 
-        if (phone.isEmpty()) {
-            phoneLayout.setError(getString(R.string.error_phone_required));
-            return;
-        }
+        if (password.equals("")) {
 
-        if (password.isEmpty()) {
-            passwordLayout.setError(getString(R.string.error_password_required));
-            return;
-        }
-
-        if (password.length() < 6) {
-            passwordLayout.setError(getString(R.string.error_password_short));
+            passwordLayout.setError("Password is required");
             return;
         }
 
         if (!password.equals(confirmPassword)) {
-            confirmPasswordLayout.setError(getString(R.string.error_password_mismatch));
+
+            confirmPasswordLayout.setError("Passwords do not match");
             return;
         }
 
-        // Get selected role
-        String role = getRoleValue(roleSpinner.getSelectedItemPosition());
+        // Get Selected Role
+        String role = getSelectedRole();
 
-        // Perform registration
+        // Perform Registration Request
         performRegister(name, email, phone, password, role);
     }
 
-    private String getRoleValue(int position) {
-        switch (position) {
-            case 1:
-                return "employee";
-            case 2:
-                return "manager";
-            default:
-                return "customer";
+    // Convert Spinner Position To Role Value
+    private String getSelectedRole() {
+
+        int position = roleSpinner.getSelectedItemPosition();
+
+        if (position == 1) {
+
+            return "employee";
+        }
+
+        else if (position == 2) {
+
+            return "manager";
+        }
+
+        else {
+
+            return "customer";
         }
     }
 
-    private void performRegister(String name, String email, String phone, String password, String role) {
+    // Send Registration Request Using Volley
+    private void performRegister(String name, String email, String phone,
+                                 String password, String role) {
+
+        // Show Loading
         showLoading(true);
 
+        // Create Request Body
         JSONObject requestBody = new JSONObject();
+
         try {
+
             requestBody.put("full_name", name);
             requestBody.put("email", email);
             requestBody.put("phone", phone);
             requestBody.put("password", password);
             requestBody.put("role", role);
-        } catch (JSONException e) {
+        }
+
+        catch (JSONException e) {
+
             e.printStackTrace();
         }
 
-        JsonObjectRequest request = new JsonObjectRequest(
-                Request.Method.POST,
-                ApiHelper.URL_REGISTER,
-                requestBody,
-                response -> {
-                    showLoading(false);
-                    try {
-                        if (response.getBoolean("success")) {
-                            JSONObject user = response.getJSONObject("user");
+        // Create Volley Request
+        JsonObjectRequest request = new JsonObjectRequest(Request.Method.POST, ApiHelper.URL_REGISTER, requestBody,
 
-                            // Create session and navigate
-                            sessionManager.createSession(
-                                    user.getInt("id"),
-                                    user.getString("email"),
-                                    user.getString("full_name"),
-                                    user.optString("phone", ""),
-                                    user.getString("role"),
-                                    user.optDouble("wallet_balance", 0),
-                                    user.optString("profile_image", ""));
+                new Response.Listener<JSONObject>() {
 
-                            Toast.makeText(this, R.string.success, Toast.LENGTH_SHORT).show();
-                            navigateToDashboard();
-                        } else {
-                            String message = response.optString("message",
-                                    getString(R.string.error_registration_failed));
-                            Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+                    @Override
+                    public void onResponse(JSONObject response) {
+
+                        // Hide Loading
+                        showLoading(false);
+
+                        try {
+
+                            if (response.getBoolean("success")) {
+
+                                // Get User Object
+                                JSONObject user = response.getJSONObject("user");
+
+                                // Create User Session
+                                sessionManager.createSession(user.getInt("id"), user.getString("email"), user.getString("full_name"), user.optString("phone", ""), user.getString("role"), user.optDouble("wallet_balance", 0), user.optString("profile_image", ""));
+
+                                // Show Success Message
+                                Toast.makeText(RegisterActivity.this, "Registration Successful", Toast.LENGTH_SHORT).show();
+
+                                // Go To Dashboard
+                                navigateToDashboard();
+                            }
+
+                            else {
+
+                                // Registration Failed
+                                Toast.makeText(RegisterActivity.this, "Registration Failed", Toast.LENGTH_LONG).show();
+                            }
+
                         }
-                    } catch (JSONException e) {
-                        Toast.makeText(this, R.string.error_server, Toast.LENGTH_LONG).show();
-                    }
-                },
-                error -> {
-                    showLoading(false);
-                    Toast.makeText(this, R.string.error_network, Toast.LENGTH_LONG).show();
-                });
 
+                        catch (JSONException e) {
+
+                            Toast.makeText(RegisterActivity.this, "Server Error", Toast.LENGTH_LONG).show();
+                        }
+
+                    }
+
+                },
+
+                new Response.ErrorListener() {
+
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+
+                        // Hide Loading
+                        showLoading(false);
+
+                        // Show Network Error
+                        Toast.makeText(RegisterActivity.this, "Network Error", Toast.LENGTH_LONG).show();
+                    }
+
+                }
+
+        );
+
+        // Add Request To Queue
         ApiHelper.getInstance(this).addToRequestQueue(request);
     }
 
+    // Navigate User To Dashboard Based On Role
     private void navigateToDashboard() {
+
         Intent intent;
         String role = sessionManager.getRole();
 
-        switch (role) {
-            case "manager":
-                intent = new Intent(this, ManagerDashboardActivity.class);
-                break;
-            case "employee":
-                intent = new Intent(this, EmployeeDashboardActivity.class);
-                break;
-            default:
-                intent = new Intent(this, CustomerHomeActivity.class);
-                break;
+        if (role.equals("manager")) {
+
+            intent = new Intent(RegisterActivity.this, ManagerDashboardActivity.class);
         }
 
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        else if (role.equals("employee")) {
+
+            intent = new Intent(RegisterActivity.this, EmployeeDashboardActivity.class);
+        }
+
+        else {
+
+            intent = new Intent(RegisterActivity.this, CustomerHomeActivity.class);
+        }
+
+        // Start Dashboard Activity
         startActivity(intent);
+
+        // Close Register Screen
         finish();
     }
 
+    // Show Or Hide Loading Indicator
     private void showLoading(boolean show) {
-        progressBar.setVisibility(show ? View.VISIBLE : View.GONE);
-        registerButton.setEnabled(!show);
+
+        if (show) {
+
+            progressBar.setVisibility(View.VISIBLE);
+            registerButton.setEnabled(false);
+        }
+
+        else {
+
+            progressBar.setVisibility(View.GONE);
+            registerButton.setEnabled(true);
+        }
+
     }
+
 }

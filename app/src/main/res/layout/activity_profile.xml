@@ -10,7 +10,7 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/primary"
+        android:background="@color/blue"
         app:titleTextColor="@color/white"
         app:navigationIcon="@drawable/ic_back" />
 
@@ -39,7 +39,7 @@
                     android:src="@drawable/ic_person"
                     android:background="@drawable/bg_circle"
                     android:padding="24dp"
-                    android:tint="@color/primary" />
+                    android:tint="@color/blue" />
 
                 <TextView
                     android:id="@+id/roleText"

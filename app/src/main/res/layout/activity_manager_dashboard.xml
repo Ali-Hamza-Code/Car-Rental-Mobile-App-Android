@@ -10,7 +10,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/gradient_primary"
+        android:background="@drawable/background"
         android:gravity="center"
         android:orientation="vertical"
         android:padding="24dp">
@@ -69,7 +69,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0"
-                            android:textColor="@color/primary"
+                            android:textColor="@color/blue"
                             android:textSize="28sp"
                             android:textStyle="bold" />
 
@@ -102,7 +102,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0"
-                            android:textColor="@color/accent"
+                            android:textColor="@color/orange"
                             android:textSize="28sp"
                             android:textStyle="bold" />
 
@@ -190,7 +190,7 @@
                         android:layout_width="36dp"
                         android:layout_height="36dp"
                         android:src="@drawable/ic_car_logo111"
-                        android:tint="@color/primary" />
+                        android:tint="@color/blue" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -240,7 +240,7 @@
                         android:layout_width="36dp"
                         android:layout_height="36dp"
                         android:src="@drawable/ic_bookings"
-                        android:tint="@color/accent" />
+                        android:tint="@color/orange" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -265,7 +265,7 @@
                         android:layout_width="36dp"
                         android:layout_height="36dp"
                         android:src="@drawable/ic_person"
-                        android:tint="@color/primary" />
+                        android:tint="@color/blue" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -315,14 +315,14 @@
                         android:layout_width="36dp"
                         android:layout_height="36dp"
                         android:src="@drawable/ic_logout"
-                        android:tint="@color/error" />
+                        android:tint="@color/red" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:text="@string/logout"
-                        android:textColor="@color/error" />
+                        android:textColor="@color/red" />
                 </LinearLayout>
             </GridLayout>
 
