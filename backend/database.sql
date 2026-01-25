@@ -128,23 +128,23 @@ INSERT INTO car_types (name, description) VALUES
 
 -- Insert default locations in Ramallah
 INSERT INTO locations (name, address, latitude, longitude) VALUES
-('Main Office', 'Al-Masyoun, Ramallah', 31.9038, 35.2034),
-('City Center', 'Al-Manara Square, Ramallah', 31.9022, 35.2040),
-('Industrial Zone', 'Beitunia Industrial Zone', 31.8894, 35.1762),
-('Al-Bireh Branch', 'Al-Bireh Center', 31.9117, 35.2183),
-('Airport Pickup', 'Queen Alia International Airport', 31.7225, 35.9932);
+('Ramallah', 'Ramallah, Ramallah', 31.9038, 35.2034),
+('Birzeit', 'Birzeit, Birzeit', 31.9022, 35.2040),
+('Tulkarm', 'Tulkarm', 31.8894, 35.1762),
+('Nablus', 'Nablus', 31.9117, 35.2183),
+('Jenin', 'Jenin', 31.7225, 35.9932);
 
 -- Insert a default manager account (password: admin123)
 INSERT INTO users (email, password, full_name, phone, role, wallet_balance) VALUES
-('admin@carrental.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Admin Manager', '+970599000001', 'manager', 0.00);
+('1220220@student.birzit.eduu', '!Abcdeali1', 'Ali Hamza', '+970592208483', 'manager', 0.00);
 
 -- Insert sample employee (password: employee123)
 INSERT INTO users (email, password, full_name, phone, role, wallet_balance) VALUES
-('employee@carrental.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'John Employee', '+970599000002', 'employee', 0.00);
+('03aloosh@gmail.comm', '!Abcdeali1', 'Ali Hamza', '+970592208483', 'employee', 0.00);
 
 -- Insert sample customer (password: customer123)
 INSERT INTO users (email, password, full_name, phone, role, wallet_balance) VALUES
-('customer@carrental.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Jane Customer', '+970599000003', 'customer', 500.00);
+('alihamzehps@gmail.comm', '!Abcdeali1', 'Ali Hamza', '+970592208483', 'customer', 0.00);
 
 -- Insert sample cars
 INSERT INTO cars (name, type_id, brand, model, year, color, license_plate, daily_price, seats, fuel_type, transmission, is_available, is_featured, description) VALUES
