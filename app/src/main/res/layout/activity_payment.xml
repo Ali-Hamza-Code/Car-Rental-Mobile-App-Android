@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:background="@drawable/background"
         app:titleTextColor="@color/black"
-        app:navigationIcon="@drawable/ic_back" />
+        app:navigationIcon="@drawable/back_icon" />
 
     <ScrollView
         android:layout_width="match_parent"

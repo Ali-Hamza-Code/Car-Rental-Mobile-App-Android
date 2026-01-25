@@ -20,7 +20,7 @@
             android:layout_height="?attr/actionBarSize"
             android:background="@android:color/transparent"
             app:titleTextColor="@color/black"
-            app:navigationIcon="@drawable/ic_back"
+            app:navigationIcon="@drawable/back_icon"
             android:elevation="0dp"/>
 
     </com.google.android.material.appbar.AppBarLayout>
@@ -71,6 +71,8 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="16dp"
-        android:src="@drawable/add_manage_car_icon"/>
+        android:backgroundTint="@color/white"
+        android:src="@drawable/add_icon"
+        app:tint="@color/blue"/>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

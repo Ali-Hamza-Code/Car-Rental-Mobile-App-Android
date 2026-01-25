@@ -92,11 +92,15 @@ public class CarAdapter extends RecyclerView.Adapter<CarAdapter.CarViewHolder> {
 
             // Availability badge
             if (car.isAvailable()) {
+
                 availabilityBadge.setText(context.getString(R.string.available));
-                availabilityBadge.setBackgroundResource(R.drawable.badge_confirmed);
-            } else {
+                availabilityBadge.setBackgroundResource(R.color.success);
+            }
+
+            else {
+
                 availabilityBadge.setText(context.getString(R.string.not_available));
-                availabilityBadge.setBackgroundResource(R.drawable.badge_cancelled);
+                availabilityBadge.setBackgroundResource(R.color.red);
             }
 
             // Default image (shown if there is no image URL or if loading fails)

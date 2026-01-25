@@ -14,7 +14,7 @@
         android:background="@android:color/transparent"
         app:titleTextColor="@color/white"
         app:navigationIcon="@drawable/back_icon"
-        android:elevation="0dp" />
+        android:elevation="0dp"/>
 
     <!-- Content -->
     <ScrollView

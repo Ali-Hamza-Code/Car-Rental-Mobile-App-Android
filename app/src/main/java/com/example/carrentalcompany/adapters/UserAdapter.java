@@ -72,10 +72,10 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
 
             if (user.isActive()) {
                 statusBadge.setText("Active");
-                statusBadge.setBackgroundResource(R.drawable.badge_confirmed);
+                statusBadge.setBackgroundResource(R.color.success);
             } else {
                 statusBadge.setText("Inactive");
-                statusBadge.setBackgroundResource(R.drawable.badge_cancelled);
+                statusBadge.setBackgroundResource(R.color.red);
             }
         }
     }

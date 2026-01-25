@@ -1,5 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
-
 <resources>
     <!-- Button Styles -->
     <style name="PrimaryButton" parent="Widget.Material3.Button">
@@ -11,7 +9,7 @@
         <item name="backgroundTint">@color/blue</item>
         <item name="cornerRadius">12dp</item>
     </style>
-    
+
     <style name="SecondaryButton" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">56dp</item>
@@ -21,7 +19,7 @@
         <item name="strokeWidth">2dp</item>
         <item name="cornerRadius">12dp</item>
     </style>
-    
+
     <style name="AccentButton" parent="Widget.Material3.Button">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">56dp</item>
@@ -31,60 +29,23 @@
         <item name="backgroundTint">@color/blue</item>
         <item name="cornerRadius">12dp</item>
     </style>
-    
-    <style name="TextButton" parent="Widget.Material3.Button.TextButton">
-        <item name="android:textColor">@color/blue</item>
-        <item name="android:textSize">14sp</item>
-    </style>
-    
-    <!-- Card Styles -->
-    <style name="CardStyle" parent="Widget.Material3.CardView.Elevated">
-        <item name="cardBackgroundColor">@color/background_dark</item>
-        <item name="cardCornerRadius">16dp</item>
-        <item name="cardElevation">4dp</item>
-        <item name="contentPadding">16dp</item>
-    </style>
-    
-    <style name="CardStyleFlat" parent="CardStyle">
-        <item name="cardElevation">0dp</item>
-        <item name="strokeColor">@color/divider</item>
-        <item name="strokeWidth">1dp</item>
-    </style>
-    
-    <!-- Text Styles -->
-    <style name="TextHeadline" parent="TextAppearance.Material3.HeadlineMedium">
-        <item name="android:textColor">@color/text_primary</item>
-        <item name="android:textSize">24sp</item>
-        <item name="android:textStyle">bold</item>
-    </style>
-    
-    <style name="TextTitle" parent="TextAppearance.Material3.TitleLarge">
-        <item name="android:textColor">@color/text_primary</item>
-        <item name="android:textSize">20sp</item>
-        <item name="android:textStyle">bold</item>
-    </style>
-    
+
     <style name="TextSubtitle" parent="TextAppearance.Material3.TitleMedium">
         <item name="android:textColor">@color/black</item>
         <item name="android:textSize">16sp</item>
     </style>
-    
+
     <style name="TextBody" parent="TextAppearance.Material3.BodyLarge">
         <item name="android:textColor">@color/text_primary</item>
         <item name="android:textSize">14sp</item>
     </style>
-    
+
     <style name="TextCaption" parent="TextAppearance.Material3.BodySmall">
         <item name="android:textColor">@color/text_secondary</item>
         <item name="android:textSize">12sp</item>
     </style>
-    
-    <style name="TextPrice" parent="TextAppearance.Material3.TitleLarge">
-        <item name="android:textColor">@color/orange</item>
-        <item name="android:textSize">22sp</item>
-        <item name="android:textStyle">bold</item>
-    </style>
-    
+
+
     <!-- Input Field Styles -->
     <style name="InputFieldStyle" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="boxCornerRadiusTopStart">12dp</item>
@@ -94,14 +55,8 @@
         <item name="boxStrokeColor">@color/blue</item>
         <item name="hintTextColor">@color/blue</item>
     </style>
-    
-    <!-- Toolbar Style -->
-    <style name="ToolbarStyle" parent="Widget.Material3.Toolbar">
-        <item name="android:background">@color/blue</item>
-        <item name="titleTextColor">@color/text_on_primary</item>
-        <item name="subtitleTextColor">@color/text_on_primary</item>
-    </style>
-    
+
+
     <!-- Status Badge Styles -->
     <style name="StatusBadge">
         <item name="android:paddingStart">12dp</item>
@@ -112,31 +67,11 @@
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/white</item>
     </style>
-    
-    <style name="StatusBadge.Pending">
-        <item name="android:background">@drawable/badge_pending</item>
-    </style>
-    
-    <style name="StatusBadge.Confirmed">
-        <item name="android:background">@drawable/badge_confirmed</item>
-    </style>
-    
-    <style name="StatusBadge.InProgress">
-        <item name="android:background">@drawable/badge_in_progress</item>
-    </style>
-    
-    <style name="StatusBadge.Completed">
-        <item name="android:background">@drawable/badge_completed</item>
-    </style>
-    
-    <style name="StatusBadge.Cancelled">
-        <item name="android:background">@drawable/badge_cancelled</item>
-    </style>
-    
     <!-- Divider -->
     <style name="Divider">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">1dp</item>
         <item name="android:background">@color/black</item>
     </style>
+
 </resources>

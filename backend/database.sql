@@ -1,10 +1,13 @@
 -- Car Rental Company Database Schema
 -- Create and use database
+
 CREATE DATABASE IF NOT EXISTS car_rental_db;
+
 USE car_rental_db;
 
 -- Users table (customers, employees, managers)
 CREATE TABLE IF NOT EXISTS users (
+
     id INT AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(100) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
@@ -20,6 +23,7 @@ CREATE TABLE IF NOT EXISTS users (
 
 -- Car types table
 CREATE TABLE IF NOT EXISTS car_types (
+
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(50) NOT NULL UNIQUE,
     description TEXT
@@ -27,6 +31,7 @@ CREATE TABLE IF NOT EXISTS car_types (
 
 -- Cars table
 CREATE TABLE IF NOT EXISTS cars (
+
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     type_id INT NOT NULL,
@@ -50,6 +55,7 @@ CREATE TABLE IF NOT EXISTS cars (
 
 -- Locations table (for pickup/dropoff)
 CREATE TABLE IF NOT EXISTS locations (
+
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     address VARCHAR(255) NOT NULL,
@@ -60,6 +66,7 @@ CREATE TABLE IF NOT EXISTS locations (
 
 -- Bookings table
 CREATE TABLE IF NOT EXISTS bookings (
+
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     car_id INT NOT NULL,
@@ -86,6 +93,7 @@ CREATE TABLE IF NOT EXISTS bookings (
 
 -- Wallet transactions table
 CREATE TABLE IF NOT EXISTS wallet_transactions (
+
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     type ENUM('topup', 'payment', 'refund') NOT NULL,
@@ -99,6 +107,7 @@ CREATE TABLE IF NOT EXISTS wallet_transactions (
 
 -- Notifications table
 CREATE TABLE IF NOT EXISTS notifications (
+
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     title VARCHAR(100) NOT NULL,

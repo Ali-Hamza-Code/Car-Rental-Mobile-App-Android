@@ -12,7 +12,8 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/transparent"/>
+        android:background="@android:color/transparent"
+        app:navigationIcon="@drawable/back_icon"/>
 
     <ScrollView
         android:layout_width="match_parent"

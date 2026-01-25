@@ -54,7 +54,7 @@
                     android:id="@+id/roleText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/badge_in_progress"
+                    android:background="@color/blue"
                     android:paddingHorizontal="10dp"
                     android:paddingVertical="2dp"
                     android:textColor="@color/white"

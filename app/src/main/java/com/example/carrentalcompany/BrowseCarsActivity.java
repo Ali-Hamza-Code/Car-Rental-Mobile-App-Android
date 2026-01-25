@@ -9,11 +9,13 @@ import android.widget.ProgressBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
@@ -22,9 +24,11 @@ import com.example.carrentalcompany.adapters.CarAdapter;
 import com.example.carrentalcompany.helpers.ApiHelper;
 import com.example.carrentalcompany.models.Car;
 import com.example.carrentalcompany.models.CarType;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -50,25 +54,14 @@ public class BrowseCarsActivity extends AppCompatActivity implements CarAdapter.
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
-        // Call Parent onCreate
         super.onCreate(savedInstanceState);
 
-        // Set Layout
         setContentView(R.layout.activity_browse_cars);
 
-        // Initialize Views
         initViews();
-
-        // Setup Toolbar
         setupToolbar();
-
-        // Setup RecyclerView
         setupRecyclerView();
-
-        // Setup Listeners
         setupListeners();
-
-        // Load Car Types
         loadCarTypes();
     }
 
@@ -89,21 +82,16 @@ public class BrowseCarsActivity extends AppCompatActivity implements CarAdapter.
         setSupportActionBar(toolbar);
 
         if (getSupportActionBar() != null) {
-
             getSupportActionBar().setTitle("Browse Cars");
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
         toolbar.setNavigationOnClickListener(new View.OnClickListener() {
-
             @Override
             public void onClick(View view) {
-
                 finish();
             }
-
         });
-
     }
 
     // Setup RecyclerView And Adapter
@@ -117,30 +105,21 @@ public class BrowseCarsActivity extends AppCompatActivity implements CarAdapter.
     // Setup Spinner And Swipe Refresh
     private void setupListeners() {
 
-        // Swipe To Refresh
         swipeRefresh.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
-
             @Override
             public void onRefresh() {
-
                 loadCars();
             }
-
         });
 
-        // Spinner Item Selected
         typeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
 
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
 
                 if (position == 0) {
-
                     selectedTypeId = 0;
-                }
-
-                else {
-
+                } else {
                     selectedTypeId = carTypes.get(position - 1).getId();
                 }
 
@@ -151,15 +130,16 @@ public class BrowseCarsActivity extends AppCompatActivity implements CarAdapter.
             public void onNothingSelected(AdapterView<?> parent) {
 
             }
-
         });
-
     }
 
     // Load Car Types For Spinner
     private void loadCarTypes() {
 
-        JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, ApiHelper.URL_GET_CAR_TYPES, null,
+        JsonObjectRequest request = new JsonObjectRequest(
+                Request.Method.GET,
+                ApiHelper.URL_GET_CAR_TYPES,
+                null,
                 new Response.Listener<JSONObject>() {
 
                     @Override
@@ -180,25 +160,27 @@ public class BrowseCarsActivity extends AppCompatActivity implements CarAdapter.
 
                                     JSONObject typeJson = typesArray.getJSONObject(i);
 
-                                    CarType type = new CarType(typeJson.getInt("id"), typeJson.getString("name"),
-                                            typeJson.optString("description", ""));
+                                    CarType type = new CarType(
+                                            typeJson.getInt("id"),
+                                            typeJson.getString("name"),
+                                            typeJson.optString("description", "")
+                                    );
 
                                     carTypes.add(type);
                                     typeNames.add(type.getName());
                                 }
 
-                                ArrayAdapter<String> adapter = new ArrayAdapter<>(BrowseCarsActivity.this,
-                                        android.R.layout.simple_spinner_item, typeNames);
+                                ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                                        BrowseCarsActivity.this,
+                                        android.R.layout.simple_spinner_item,
+                                        typeNames
+                                );
 
                                 adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-
                                 typeSpinner.setAdapter(adapter);
                             }
 
-                        }
-
-                catch (JSONException e) {
-
+                        } catch (JSONException e) {
                             e.printStackTrace();
                         }
 
@@ -208,12 +190,9 @@ public class BrowseCarsActivity extends AppCompatActivity implements CarAdapter.
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-
                         loadCars();
                     }
-
                 }
-
         );
 
         ApiHelper.getInstance(this).addToRequestQueue(request);
@@ -227,11 +206,13 @@ public class BrowseCarsActivity extends AppCompatActivity implements CarAdapter.
         String url = ApiHelper.URL_GET_CARS;
 
         if (selectedTypeId > 0) {
-
             url += "?type_id=" + selectedTypeId;
         }
 
-        JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
+        JsonObjectRequest request = new JsonObjectRequest(
+                Request.Method.GET,
+                url,
+                null,
                 new Response.Listener<JSONObject>() {
 
                     @Override
@@ -244,41 +225,30 @@ public class BrowseCarsActivity extends AppCompatActivity implements CarAdapter.
                             if (response.getBoolean("success")) {
 
                                 List<Car> cars = parseCars(response.getJSONArray("cars"));
-
                                 updateUI(cars);
-                            }
 
-                else {
+                            } else {
 
                                 showEmptyView(true);
                             }
 
-                        }
-
-                catch (JSONException e) {
+                        } catch (JSONException e) {
 
                             Toast.makeText(BrowseCarsActivity.this, "Server Error", Toast.LENGTH_SHORT).show();
-
                             showEmptyView(true);
                         }
-
                     }
-
                 },
-
                 new Response.ErrorListener() {
 
                     @Override
                     public void onErrorResponse(VolleyError error) {
 
                         showLoading(false);
-
                         Toast.makeText(BrowseCarsActivity.this, "Network Error", Toast.LENGTH_LONG).show();
                         showEmptyView(true);
                     }
-
                 }
-
         );
 
         ApiHelper.getInstance(this).addToRequestQueue(request);
@@ -296,19 +266,19 @@ public class BrowseCarsActivity extends AppCompatActivity implements CarAdapter.
             Car car = new Car();
 
             car.setId(carJson.getInt("id"));
-            car.setName(carJson.getString("name"));
+            car.setName(carJson.optString("name", ""));
             car.setTypeId(carJson.optInt("type_id", 0));
             car.setTypeName(carJson.optString("type_name", "Car"));
             car.setBrand(carJson.optString("brand", ""));
             car.setModel(carJson.optString("model", ""));
-            car.setYear(carJson.optInt("year", 2024));
+            car.setYear(carJson.optInt("year", 0));
             car.setColor(carJson.optString("color", ""));
-            car.setDailyPrice(carJson.getDouble("daily_price"));
+            car.setDailyPrice(carJson.optDouble("daily_price", 0));
             car.setImageUrl(carJson.optString("image_url", ""));
             car.setDescription(carJson.optString("description", ""));
             car.setSeats(carJson.optInt("seats", 4));
-            car.setFuelType(carJson.optString("fuel_type", "Petrol"));
-            car.setTransmission(carJson.optString("transmission", "Automatic"));
+            car.setFuelType(carJson.optString("fuel_type", ""));
+            car.setTransmission(carJson.optString("transmission", ""));
             car.setAvailable(carJson.optInt("is_available", 1) == 1);
             car.setFeatured(carJson.optInt("is_featured", 0) == 1);
 
@@ -322,16 +292,11 @@ public class BrowseCarsActivity extends AppCompatActivity implements CarAdapter.
     private void updateUI(List<Car> cars) {
 
         if (cars.isEmpty()) {
-
             showEmptyView(true);
-        }
-
-        else {
-
+        } else {
             showEmptyView(false);
             carAdapter.setCarList(cars);
         }
-
     }
 
     // Show Or Hide Loading
@@ -354,8 +319,22 @@ public class BrowseCarsActivity extends AppCompatActivity implements CarAdapter.
 
         Intent intent = new Intent(BrowseCarsActivity.this, CarDetailActivity.class);
 
+        // Send full car details so CarDetailActivity can display everything
         intent.putExtra("car_id", car.getId());
+        intent.putExtra("car_name", car.getName());
+        intent.putExtra("car_type", car.getTypeName());
+        intent.putExtra("car_price", car.getDailyPrice());
+        intent.putExtra("car_description", car.getDescription());
+        intent.putExtra("car_brand", car.getBrand());
+        intent.putExtra("car_model", car.getModel());
+        intent.putExtra("car_year", car.getYear());
+        intent.putExtra("car_color", car.getColor());
+        intent.putExtra("car_seats", car.getSeats());
+        intent.putExtra("car_fuel", car.getFuelType());
+        intent.putExtra("car_transmission", car.getTransmission());
+        intent.putExtra("car_available", car.isAvailable());
+        intent.putExtra("car_image", car.getImageUrl());
+
         startActivity(intent);
     }
-
 }

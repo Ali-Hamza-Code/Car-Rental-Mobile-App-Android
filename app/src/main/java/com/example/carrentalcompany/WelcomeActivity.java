@@ -8,7 +8,7 @@ import com.example.carrentalcompany.helpers.SessionManager;
 
 // Splash Screen Activity
 // Displays App Logo And Decides Which Screen To Open
-public class SplashActivity extends AppCompatActivity {
+public class WelcomeActivity extends AppCompatActivity {
 
     // Splash Screen Delay Time (2 Seconds)
     private static final int SPLASH_DELAY = 2000;
@@ -23,7 +23,7 @@ public class SplashActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         // Set Splash Screen Layout
-        setContentView(R.layout.activity_splash);
+        setContentView(R.layout.activity_welcome);
 
         // Initialize Session Manager
         sessionManager = new SessionManager(this);
@@ -59,23 +59,23 @@ public class SplashActivity extends AppCompatActivity {
             if (role.equals("manager")) {
 
                 // Open Manager Dashboard
-                intent = new Intent(SplashActivity.this, ManagerDashboardActivity.class);
+                intent = new Intent(WelcomeActivity.this, ManagerDashboardActivity.class);
             }
             else if (role.equals("employee")) {
 
                 // Open Employee Dashboard
-                intent = new Intent(SplashActivity.this, EmployeeDashboardActivity.class);
+                intent = new Intent(WelcomeActivity.this, EmployeeDashboardActivity.class);
             }
             else {
 
                 // Open Customer Home Screen
-                intent = new Intent(SplashActivity.this, CustomerHomeActivity.class);
+                intent = new Intent(WelcomeActivity.this, CustomerHomeActivity.class);
             }
         }
         else {
 
             // User Not Logged In, Go To Login Screen
-            intent = new Intent(SplashActivity.this, MainActivity.class);
+            intent = new Intent(WelcomeActivity.this, MainActivity.class);
         }
 
         // Start Selected Activity

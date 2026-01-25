@@ -2,10 +2,10 @@
 
 <resources>
 
-    <!-- App -->
+    <!--App-->
     <string name="BrothersForRent">RamallahRentals</string>
 
-    <!-- General -->
+    <!--General-->
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
     <string name="save">Save</string>
@@ -26,7 +26,7 @@
     <string name="refresh">Refresh</string>
     <string name="no_description">No description available</string>
 
-    <!-- Auth -->
+    <!--Auth-->
     <string name="login">Login</string>
     <string name="logout">Logout</string>
     <string name="register">Register</string>
@@ -47,7 +47,7 @@
     <string name="role_employee">Employee</string>
     <string name="role_manager">Manager</string>
     
-    <!-- Validation -->
+    <!--Validation-->
     <string name="error_email_required">Email is required</string>
     <string name="error_email_invalid">Please enter a valid email</string>
     <string name="error_password_required">Password is required</string>
@@ -57,7 +57,7 @@
     <string name="error_phone_required">Phone number is required</string>
     <string name="error_field_required">This field is required</string>
     
-    <!-- Home -->
+    <!--Home-->
     <string name="home">Home</string>
     <string name="featured_cars">Featured Cars</string>
     <string name="browse_cars">Browse Cars</string>
@@ -66,7 +66,7 @@
     <string name="profile">Profile</string>
     <string name="notifications">Notifications</string>
     
-    <!-- Cars -->
+    <!--Cars-->
     <string name="all_cars">All Cars</string>
     <string name="car_details">Car Details</string>
     <string name="car_type">Car Type</string>
@@ -95,17 +95,17 @@
     <string name="manage_cars">Manage Cars</string>
     <string name="no_cars_available">No cars available</string>
     
-    <!-- Fuel Types -->
+    <!--Fuel Types-->
     <string name="fuel_petrol">Petrol</string>
     <string name="fuel_diesel">Diesel</string>
     <string name="fuel_electric">Electric</string>
     <string name="fuel_hybrid">Hybrid</string>
     
-    <!-- Transmission -->
+    <!--Transmission-->
     <string name="transmission_automatic">Automatic</string>
     <string name="transmission_manual">Manual</string>
     
-    <!-- Booking -->
+    <!--Booking-->
     <string name="create_booking">Create Booking</string>
     <string name="booking_details">Booking Details</string>
     <string name="pickup_date">Pickup Date</string>
@@ -129,7 +129,7 @@
     <string name="past_bookings">Past Bookings</string>
     <string name="all_bookings">All Bookings</string>
     
-    <!-- Booking Status -->
+    <!--Booking Status-->
     <string name="status">Status</string>
     <string name="status_pending">Pending</string>
     <string name="status_confirmed">Confirmed</string>
@@ -137,7 +137,7 @@
     <string name="status_completed">Completed</string>
     <string name="status_cancelled">Cancelled</string>
     
-    <!-- Payment -->
+    <!--Payment-->
     <string name="payment">Payment</string>
     <string name="payment_status">Payment Status</string>
     <string name="paid">Paid</string>
@@ -146,7 +146,7 @@
     <string name="payment_successful">Payment Successful!</string>
     <string name="insufficient_balance">Insufficient wallet balance</string>
     
-    <!-- Wallet -->
+    <!--Wallet-->
     <string name="wallet_balance">Wallet Balance</string>
     <string name="current_balance">Current Balance</string>
     <string name="add_funds">Add Funds</string>
@@ -155,7 +155,7 @@
     <string name="transaction_history">Transaction History</string>
     <string name="no_transactions">No transactions yet</string>
     
-    <!-- Profile -->
+    <!--Profile-->
     <string name="edit_profile">Edit Profile</string>
     <string name="update_profile">Update Profile</string>
     <string name="change_password">Change Password</string>
@@ -163,7 +163,7 @@
     <string name="new_password">New Password</string>
     <string name="profile_updated">Profile updated successfully</string>
     
-    <!-- Manager -->
+    <!--Manager-->
     <string name="manager_dashboard">Manager Dashboard</string>
     <string name="manage_employees">Manage Employees</string>
     <string name="add_employee">Add Employee</string>
@@ -176,7 +176,7 @@
     <string name="delete_car">Delete Car</string>
     <string name="confirm_delete_car">Are you sure you want to delete this car?</string>
     
-    <!-- Employee -->
+    <!--Employee-->
     <string name="employee_dashboard">Employee Dashboard</string>
     <string name="assigned_bookings">Assigned Bookings</string>
     <string name="update_status">Update Status</string>
@@ -185,20 +185,21 @@
     <string name="pending_bookings">Pending</string>
     <string name="in_progress">In Progress</string>
     
-    <!-- Errors -->
+    <!--Errors-->
     <string name="error_network">Network error. Please check your connection.</string>
     <string name="error_server">Server error. Please try again later.</string>
     <string name="error_login_failed">Login failed. Please check your credentials.</string>
     <string name="error_registration_failed">Registration failed. Please try again.</string>
     
-    <!-- Dialogs -->
+    <!--Dialogs-->
     <string name="confirm_logout">Are you sure you want to logout?</string>
     <string name="confirm_delete">Are you sure you want to delete this?</string>
     <string name="confirm_cancel_booking">Are you sure you want to cancel this booking?</string>
     
-    <!-- Content Descriptions -->
+    <!--Content Descriptions-->
     <string name="cd_car_image">Car image</string>
     <string name="cd_profile_image">Profile image</string>
     <string name="cd_back_button">Go back</string>
     <string name="cd_menu_button">Open menu</string>
+
 </resources>

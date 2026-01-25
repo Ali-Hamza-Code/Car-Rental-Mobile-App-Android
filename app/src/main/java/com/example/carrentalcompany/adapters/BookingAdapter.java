@@ -91,39 +91,43 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
             statusBadge.setText(booking.getStatus().replace("_", " ").toUpperCase());
             switch (booking.getStatus()) {
                 case "pending":
-                    statusBadge.setBackgroundResource(R.drawable.badge_pending);
+                    statusBadge.setBackgroundResource(R.color.blue);
                     break;
                 case "confirmed":
-                    statusBadge.setBackgroundResource(R.drawable.badge_confirmed);
+                    statusBadge.setBackgroundResource(R.color.success);
                     break;
                 case "in_progress":
-                    statusBadge.setBackgroundResource(R.drawable.badge_in_progress);
+                    statusBadge.setBackgroundResource(R.color.blue);
                     break;
                 case "completed":
-                    statusBadge.setBackgroundResource(R.drawable.badge_completed);
+                    statusBadge.setBackgroundResource(R.color.success);
                     break;
                 case "cancelled":
-                    statusBadge.setBackgroundResource(R.drawable.badge_cancelled);
+                    statusBadge.setBackgroundResource(R.color.red);
                     break;
             }
 
             // Payment badge
             if (booking.isPaid()) {
+
                 paymentBadge.setText(context.getString(R.string.paid));
-                paymentBadge.setBackgroundResource(R.drawable.badge_confirmed);
-            } else {
+                paymentBadge.setBackgroundResource(R.color.success);
+            }
+
+            else {
+
                 paymentBadge.setText(context.getString(R.string.unpaid));
-                paymentBadge.setBackgroundResource(R.drawable.badge_pending);
+                paymentBadge.setBackgroundResource(R.color.orange);
             }
 
             // Load image
             if (booking.getCarImageUrl() != null && !booking.getCarImageUrl().isEmpty()) {
                 Glide.with(context)
                         .load(booking.getCarImageUrl())
-                        .placeholder(R.drawable.ic_car_placeholder)
+                        .placeholder(R.drawable.car_placeholder)
                         .into(carImage);
             } else {
-                carImage.setImageResource(R.drawable.ic_car_placeholder);
+                carImage.setImageResource(R.drawable.car_placeholder);
             }
 
             if (listener != null) {

@@ -16,14 +16,14 @@
     <color name="background">#F5F5F5</color>
     <color name="background_dark">#FFFFFF</color>
     <color name="background_light">#E0E0E0</color>
-    
+
     <!--Text Colors-->
     <color name="text_primary">#212121</color>
     <color name="text_secondary">#757575</color>
     <color name="text_hint">#9E9E9E</color>
     <color name="text_on_primary">#FFFFFF</color>
     <color name="text_on_dark">#FFFFFF</color>
-    
+
     <!--Status Colors-->
     <color name="success">#4CAF50</color>
     <color name="success_dark">#388E3C</color>
@@ -32,29 +32,16 @@
     <color name="red">#F44336</color>
     <color name="error_dark">#D32F2F</color>
     <color name="info">#2196F3</color>
-    
-    <!--Car Type Colors-->
-    <color name="car_suv">#8E24AA</color>
-    <color name="car_sedan">#3949AB</color>
-    <color name="car_hatchback">#00897B</color>
-    <color name="car_luxury">#6D4C41</color>
-    <color name="car_van">#546E7A</color>
-    
-    <!--Booking Status Colors-->
-    <color name="status_pending">#FF9800</color>
-    <color name="status_confirmed">#4CAF50</color>
-    <color name="status_in_progress">#2196F3</color>
-    <color name="status_completed">#9E9E9E</color>
-    <color name="status_cancelled">#F44336</color>
-    
+
     <!--Standard Colors-->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    
+
     <!--Divider-->
-    <color name="divider">#E0E0E0</color>
-    
+    <color name="white_light">#E0E0E0</color>
+
     <!--Ripple-->
-    <color name="ripple_light">#20000000</color>
-    <color name="ripple_dark">#20FFFFFF</color>
+    <color name="dark">#20000000</color>
+    <color name="light">#20FFFFFF</color>
+
 </resources>

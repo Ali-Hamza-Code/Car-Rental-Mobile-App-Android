@@ -12,7 +12,8 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/transparent"/>
+        android:background="@android:color/transparent"
+        app:navigationIcon="@drawable/back_icon"/>
 
     <ScrollView
         android:layout_width="match_parent"
@@ -43,6 +44,7 @@
                         android:text="Basic Information"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_gravity="center"
                         android:layout_marginBottom="12dp"
                         android:textSize="18sp"
                         android:textColor="@color/black"
@@ -53,7 +55,6 @@
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
                         android:hint="Car Name *"
-                        android:background="@drawable/bg_spinner"
                         android:paddingHorizontal="12dp"
                         android:layout_marginBottom="8dp"/>
 
@@ -61,6 +62,8 @@
                         android:text="Car Type"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:layout_gravity="center"
                         android:textSize="18sp"
                         android:textColor="@color/black"
                         android:textStyle="bold|italic"/>
@@ -83,7 +86,6 @@
                             android:layout_weight="1"
                             android:layout_height="48dp"
                             android:hint="Brand *"
-                            android:background="@drawable/bg_spinner"
                             android:paddingHorizontal="12dp"
                             android:layout_marginEnd="4dp"/>
 
@@ -93,7 +95,6 @@
                             android:layout_weight="1"
                             android:layout_height="48dp"
                             android:hint="Model *"
-                            android:background="@drawable/bg_spinner"
                             android:paddingHorizontal="12dp"
                             android:layout_marginStart="4dp"/>
 
@@ -112,7 +113,6 @@
                             android:layout_height="48dp"
                             android:hint="Year *"
                             android:inputType="number"
-                            android:background="@drawable/bg_spinner"
                             android:paddingHorizontal="12dp"
                             android:layout_marginEnd="4dp"/>
 
@@ -122,7 +122,6 @@
                             android:layout_weight="1"
                             android:layout_height="48dp"
                             android:hint="Color *"
-                            android:background="@drawable/bg_spinner"
                             android:paddingHorizontal="12dp"
                             android:layout_marginStart="4dp"/>
 
@@ -133,7 +132,6 @@
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
                         android:hint="License Plate *"
-                        android:background="@drawable/bg_spinner"
                         android:paddingHorizontal="12dp"
                         android:layout_marginTop="8dp"
                         android:inputType="textCapCharacters"/>
@@ -170,13 +168,13 @@
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
 
-                        <EditText android:id="@+id/priceInput"
+                        <EditText
+                            android:id="@+id/priceInput"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:layout_height="48dp"
                             android:hint="Daily Price ($) *"
                             android:inputType="numberDecimal"
-                            android:background="@drawable/bg_spinner"
                             android:paddingHorizontal="12dp"
                             android:layout_marginEnd="4dp"/>
 
@@ -187,7 +185,6 @@
                             android:layout_height="48dp"
                             android:hint="Seats *"
                             android:inputType="number"
-                            android:background="@drawable/bg_spinner"
                             android:paddingHorizontal="12dp"
                             android:layout_marginStart="4dp"
                             android:text="5"/>
@@ -208,9 +205,12 @@
 
                             <TextView
                                 android:text="Fuel Type"
-                                style="@style/TextCaption"
                                 android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"/>
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="12dp"
+                                android:textSize="18sp"
+                                android:textColor="@color/black"
+                                android:textStyle="bold|italic"/>
 
                             <Spinner
                                 android:id="@+id/fuelSpinner"
@@ -229,9 +229,12 @@
 
                             <TextView
                                 android:text="Transmission"
-                                style="@style/TextCaption"
                                 android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"/>
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="12dp"
+                                android:textSize="18sp"
+                                android:textColor="@color/black"
+                                android:textStyle="bold|italic"/>
 
                             <Spinner
                                 android:id="@+id/transmissionSpinner"
@@ -275,7 +278,6 @@
                         android:layout_width="match_parent"
                         android:layout_height="100dp"
                         android:hint="Description *"
-                        android:background="@drawable/bg_spinner"
                         android:padding="12dp"
                         android:gravity="top"
                         android:inputType="textMultiLine"/>
@@ -285,7 +287,6 @@
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
                         android:hint="Image URL *"
-                        android:background="@drawable/bg_spinner"
                         android:paddingHorizontal="12dp"
                         android:layout_marginTop="8dp"
                         android:inputType="textUri"/>
@@ -301,6 +302,7 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:layout_height="wrap_content"
+                            android:layout_marginRight="12dp"
                             android:text="Available"
                             android:textSize="18sp"
                             android:textColor="@color/black"

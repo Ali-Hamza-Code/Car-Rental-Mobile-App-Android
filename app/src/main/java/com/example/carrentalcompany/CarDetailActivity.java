@@ -109,12 +109,12 @@ public class CarDetailActivity extends AppCompatActivity {
         carAvailable = intent.getBooleanExtra("car_available", true);
         if (carAvailable) {
             availabilityBadge.setText(R.string.available);
-            availabilityBadge.setBackgroundResource(R.drawable.badge_confirmed);
+            availabilityBadge.setBackgroundResource(R.color.success);
             bookButton.setEnabled(true);
             bookButton.setText(R.string.book_now);
         } else {
             availabilityBadge.setText(R.string.not_available);
-            availabilityBadge.setBackgroundResource(R.drawable.badge_cancelled);
+            availabilityBadge.setBackgroundResource(R.color.red);
             bookButton.setEnabled(false);
             bookButton.setText(R.string.not_available);
         }
