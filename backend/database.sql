@@ -136,15 +136,15 @@ INSERT INTO locations (name, address, latitude, longitude) VALUES
 
 -- Insert a default manager account (password: admin123)
 INSERT INTO users (email, password, full_name, phone, role, wallet_balance) VALUES
-('1220220@student.birzit.eduu', '!Abcdeali1', 'Ali Hamza', '+970592208483', 'manager', 0.00);
+('1220220@example.com', '!Abcdeali1', 'Ali Hamza', '+970592208483', 'manager', 0.00);
 
 -- Insert sample employee (password: employee123)
 INSERT INTO users (email, password, full_name, phone, role, wallet_balance) VALUES
-('03aloosh@gmail.comm', '!Abcdeali1', 'Ali Hamza', '+970592208483', 'employee', 0.00);
+('03aloosh@example.com', '!Abcdeali1', 'Ali Hamza', '+970592208483', 'employee', 0.00);
 
 -- Insert sample customer (password: customer123)
 INSERT INTO users (email, password, full_name, phone, role, wallet_balance) VALUES
-('alihamzehps@gmail.comm', '!Abcdeali1', 'Ali Hamza', '+970592208483', 'customer', 0.00);
+('alihamzehps@example.com', '!Abcdeali1', 'Ali Hamza', '+970592208483', 'customer', 0.00);
 
 -- Insert sample cars
 INSERT INTO cars (name, type_id, brand, model, year, color, license_plate, daily_price, seats, fuel_type, transmission, is_available, is_featured, description) VALUES
