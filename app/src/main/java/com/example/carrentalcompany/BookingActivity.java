@@ -19,7 +19,6 @@ import androidx.appcompat.widget.Toolbar;
 
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
-import com.bumptech.glide.Glide;
 import com.example.carrentalcompany.helpers.ApiHelper;
 import com.example.carrentalcompany.helpers.SessionManager;
 import com.example.carrentalcompany.models.Location;
@@ -28,18 +27,17 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
-import java.util.Locale;
-import java.util.concurrent.TimeUnit;
 
 /**
- * Booking Activity - Create a new car booking with dates and locations
+ * BookingActivity
+ * This activity allows the user to create a new booking
  */
 public class BookingActivity extends AppCompatActivity {
 
+    // UI Components
     private Toolbar toolbar;
     private ImageView carImage;
     private TextView carName, totalDays, totalPrice;
@@ -49,21 +47,25 @@ public class BookingActivity extends AppCompatActivity {
     private Button proceedButton;
     private ProgressBar progressBar;
 
+    // Helpers
     private SessionManager sessionManager;
     private List<Location> locations = new ArrayList<>();
 
+    // Data
     private int carId;
     private double carDailyPrice;
+    private String carNameValue = "";
+    private String carImageUrl = "";
 
+    // Calculated
+    private int daysCount = 1;
+    private double totalPriceValue = 0;
+
+    // Date & Time
     private Calendar pickupDate = Calendar.getInstance();
-    private Calendar pickupTime = Calendar.getInstance();
     private Calendar dropoffDate = Calendar.getInstance();
+    private Calendar pickupTime = Calendar.getInstance();
     private Calendar dropoffTime = Calendar.getInstance();
-
-    private SimpleDateFormat dateFormat = new SimpleDateFormat("MMM dd, yyyy", Locale.US);
-    private SimpleDateFormat timeFormat = new SimpleDateFormat("hh:mm a", Locale.US);
-    private SimpleDateFormat apiDateFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
-    private SimpleDateFormat apiTimeFormat = new SimpleDateFormat("HH:mm:ss", Locale.US);
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -75,11 +77,12 @@ public class BookingActivity extends AppCompatActivity {
         initViews();
         setupToolbar();
         loadCarInfo();
-        setupDateTimePickers();
+        setupPickers();
         loadLocations();
         setupListeners();
     }
 
+    // Link XML views with Java
     private void initViews() {
         toolbar = findViewById(R.id.toolbar);
         carImage = findViewById(R.id.carImage);
@@ -97,39 +100,44 @@ public class BookingActivity extends AppCompatActivity {
         progressBar = findViewById(R.id.progressBar);
     }
 
+    // Setup toolbar
     private void setupToolbar() {
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setTitle(R.string.create_booking);
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
         toolbar.setNavigationOnClickListener(v -> finish());
     }
 
+    // Get car data from intent
     private void loadCarInfo() {
         Intent intent = getIntent();
         carId = intent.getIntExtra("car_id", 0);
         carDailyPrice = intent.getDoubleExtra("car_price", 0);
 
-        carName.setText(intent.getStringExtra("car_name"));
+        carNameValue = intent.getStringExtra("car_name");
+        if (carNameValue == null) carNameValue = "";
+        carName.setText(carNameValue);
 
-        String imageUrl = intent.getStringExtra("car_image");
-        if (imageUrl != null && !imageUrl.isEmpty()) {
-            Glide.with(this)
-                    .load(imageUrl)
-                    .placeholder(R.drawable.ic_car_placeholder)
-                    .into(carImage);
-        }
+        carImageUrl = intent.getStringExtra("car_image");
+        if (carImageUrl == null) carImageUrl = "";
 
-        // Set default dates (tomorrow for pickup, day after for dropoff)
+        // Just show placeholder (simple)
+        carImage.setImageResource(R.drawable.car_placeholder);
+
+        // Default dates
+        pickupDate = Calendar.getInstance();
+        dropoffDate = Calendar.getInstance();
         pickupDate.add(Calendar.DAY_OF_MONTH, 1);
         dropoffDate.add(Calendar.DAY_OF_MONTH, 2);
 
-        updateDateTimeDisplay();
+        updateDateTime();
         calculateTotal();
     }
 
-    private void setupDateTimePickers() {
+    // Setup date and time pickers
+    private void setupPickers() {
         pickupDateText.setOnClickListener(v -> showDatePicker(true));
         dropoffDateText.setOnClickListener(v -> showDatePicker(false));
         pickupTimeText.setOnClickListener(v -> showTimePicker(true));
@@ -138,53 +146,70 @@ public class BookingActivity extends AppCompatActivity {
 
     private void showDatePicker(boolean isPickup) {
         Calendar cal = isPickup ? pickupDate : dropoffDate;
-        Calendar minDate = Calendar.getInstance();
 
-        DatePickerDialog dialog = new DatePickerDialog(this, (view, year, month, day) -> {
-            cal.set(year, month, day);
-            if (isPickup) {
-                // Ensure dropoff is after pickup
-                if (dropoffDate.before(pickupDate)) {
-                    dropoffDate.setTimeInMillis(pickupDate.getTimeInMillis());
-                    dropoffDate.add(Calendar.DAY_OF_MONTH, 1);
-                }
-            }
-            updateDateTimeDisplay();
-            calculateTotal();
-        }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH));
+        DatePickerDialog dialog = new DatePickerDialog(
+                this,
+                (view, year, month, day) -> {
+                    cal.set(Calendar.YEAR, year);
+                    cal.set(Calendar.MONTH, month);
+                    cal.set(Calendar.DAY_OF_MONTH, day);
 
-        dialog.getDatePicker().setMinDate(minDate.getTimeInMillis());
+                    if (dropoffDate.before(pickupDate)) {
+                        dropoffDate.setTime(pickupDate.getTime());
+                        dropoffDate.add(Calendar.DAY_OF_MONTH, 1);
+                    }
+
+                    updateDateTime();
+                    calculateTotal();
+                },
+                cal.get(Calendar.YEAR),
+                cal.get(Calendar.MONTH),
+                cal.get(Calendar.DAY_OF_MONTH)
+        );
+
         dialog.show();
     }
 
     private void showTimePicker(boolean isPickup) {
         Calendar cal = isPickup ? pickupTime : dropoffTime;
 
-        TimePickerDialog dialog = new TimePickerDialog(this, (view, hour, minute) -> {
-            cal.set(Calendar.HOUR_OF_DAY, hour);
-            cal.set(Calendar.MINUTE, minute);
-            updateDateTimeDisplay();
-        }, cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE), false);
+        TimePickerDialog dialog = new TimePickerDialog(
+                this,
+                (view, hour, minute) -> {
+                    cal.set(Calendar.HOUR_OF_DAY, hour);
+                    cal.set(Calendar.MINUTE, minute);
+                    updateDateTime();
+                },
+                cal.get(Calendar.HOUR_OF_DAY),
+                cal.get(Calendar.MINUTE),
+                true
+        );
 
         dialog.show();
     }
 
-    private void updateDateTimeDisplay() {
-        pickupDateText.setText(dateFormat.format(pickupDate.getTime()));
-        pickupTimeText.setText(timeFormat.format(pickupTime.getTime()));
-        dropoffDateText.setText(dateFormat.format(dropoffDate.getTime()));
-        dropoffTimeText.setText(timeFormat.format(dropoffTime.getTime()));
+    // Update date & time text (for UI)
+    private void updateDateTime() {
+        pickupDateText.setText(android.text.format.DateFormat.format("dd/MM/yyyy", pickupDate));
+        dropoffDateText.setText(android.text.format.DateFormat.format("dd/MM/yyyy", dropoffDate));
+        pickupTimeText.setText(android.text.format.DateFormat.format("HH:mm", pickupTime));
+        dropoffTimeText.setText(android.text.format.DateFormat.format("HH:mm", dropoffTime));
     }
 
+    // Calculate total price
     private void calculateTotal() {
-        long diffMillis = dropoffDate.getTimeInMillis() - pickupDate.getTimeInMillis();
-        int days = (int) Math.max(1, TimeUnit.MILLISECONDS.toDays(diffMillis) + 1);
-        double total = days * carDailyPrice;
+        long diff = dropoffDate.getTimeInMillis() - pickupDate.getTimeInMillis();
+        int days = (int) (diff / (1000L * 60 * 60 * 24)) + 1;
+        if (days < 1) days = 1;
 
-        totalDays.setText(String.format("%d %s", days, days == 1 ? "day" : "days"));
-        totalPrice.setText(String.format("$%.2f", total));
+        daysCount = days;
+        totalPriceValue = daysCount * carDailyPrice;
+
+        totalDays.setText(daysCount + " days");
+        totalPrice.setText(String.format("$%.2f", totalPriceValue));
     }
 
+    // Load locations into spinner
     private void loadLocations() {
         JsonObjectRequest request = new JsonObjectRequest(
                 Request.Method.GET,
@@ -193,45 +218,53 @@ public class BookingActivity extends AppCompatActivity {
                 response -> {
                     try {
                         if (response.getBoolean("success")) {
-                            JSONArray locationsArray = response.getJSONArray("locations");
+                            JSONArray array = response.getJSONArray("locations");
+                            List<String> names = new ArrayList<>();
+
                             locations.clear();
 
-                            List<String> locationNames = new ArrayList<>();
-
-                            for (int i = 0; i < locationsArray.length(); i++) {
-                                JSONObject locJson = locationsArray.getJSONObject(i);
+                            for (int i = 0; i < array.length(); i++) {
+                                JSONObject obj = array.getJSONObject(i);
                                 Location loc = new Location(
-                                        locJson.getInt("id"),
-                                        locJson.getString("name"),
-                                        locJson.getString("address"));
+                                        obj.getInt("id"),
+                                        obj.getString("name"),
+                                        obj.getString("address")
+                                );
                                 locations.add(loc);
-                                locationNames.add(loc.getName());
+                                names.add(loc.getName());
                             }
 
                             ArrayAdapter<String> adapter = new ArrayAdapter<>(
                                     this,
                                     android.R.layout.simple_spinner_item,
-                                    locationNames);
+                                    names
+                            );
                             adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+
                             pickupLocationSpinner.setAdapter(adapter);
                             dropoffLocationSpinner.setAdapter(adapter);
+
                         }
                     } catch (JSONException e) {
                         e.printStackTrace();
                     }
                 },
-                error -> Toast.makeText(this, R.string.error_network, Toast.LENGTH_SHORT).show());
+                error -> Toast.makeText(this, R.string.error_network, Toast.LENGTH_SHORT).show()
+        );
 
         ApiHelper.getInstance(this).addToRequestQueue(request);
     }
 
+    // Button listener
     private void setupListeners() {
         proceedButton.setOnClickListener(v -> createBooking());
     }
 
+    // Create booking request then go to payment
     private void createBooking() {
+
         if (locations.isEmpty()) {
-            Toast.makeText(this, "Please wait for locations to load", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Please wait...", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -239,18 +272,32 @@ public class BookingActivity extends AppCompatActivity {
 
         int pickupLocId = locations.get(pickupLocationSpinner.getSelectedItemPosition()).getId();
         int dropoffLocId = locations.get(dropoffLocationSpinner.getSelectedItemPosition()).getId();
+        String notes = notesInput.getText().toString().trim();
 
-        JSONObject requestBody = new JSONObject();
+        // IMPORTANT: format dates for server
+        String pickupDateStr = android.text.format.DateFormat.format("yyyy-MM-dd", pickupDate).toString();
+        String dropoffDateStr = android.text.format.DateFormat.format("yyyy-MM-dd", dropoffDate).toString();
+        String pickupTimeStr = android.text.format.DateFormat.format("HH:mm", pickupTime).toString();
+        String dropoffTimeStr = android.text.format.DateFormat.format("HH:mm", dropoffTime).toString();
+
+        JSONObject body = new JSONObject();
         try {
-            requestBody.put("user_id", sessionManager.getUserId());
-            requestBody.put("car_id", carId);
-            requestBody.put("pickup_location_id", pickupLocId);
-            requestBody.put("dropoff_location_id", dropoffLocId);
-            requestBody.put("pickup_date", apiDateFormat.format(pickupDate.getTime()));
-            requestBody.put("pickup_time", apiTimeFormat.format(pickupTime.getTime()));
-            requestBody.put("dropoff_date", apiDateFormat.format(dropoffDate.getTime()));
-            requestBody.put("dropoff_time", apiTimeFormat.format(dropoffTime.getTime()));
-            requestBody.put("notes", notesInput.getText().toString().trim());
+            body.put("user_id", sessionManager.getUserId());
+            body.put("car_id", carId);
+            body.put("pickup_location_id", pickupLocId);
+            body.put("dropoff_location_id", dropoffLocId);
+
+            // Required fields (server needs these)
+            body.put("pickup_date", pickupDateStr);
+            body.put("dropoff_date", dropoffDateStr);
+            body.put("pickup_time", pickupTimeStr);
+            body.put("dropoff_time", dropoffTimeStr);
+
+            // Extra fields
+            body.put("total_days", daysCount);
+            body.put("total_price", totalPriceValue);
+            body.put("notes", notes);
+
         } catch (JSONException e) {
             e.printStackTrace();
         }
@@ -258,33 +305,35 @@ public class BookingActivity extends AppCompatActivity {
         JsonObjectRequest request = new JsonObjectRequest(
                 Request.Method.POST,
                 ApiHelper.URL_CREATE_BOOKING,
-                requestBody,
+                body,
                 response -> {
                     showLoading(false);
-                    try {
-                        if (response.getBoolean("success")) {
-                            int bookingId = response.getInt("booking_id");
-                            double totalPriceVal = response.getDouble("total_price");
 
-                            // Go to payment
-                            Intent intent = new Intent(this, PaymentActivity.class);
-                            intent.putExtra("booking_id", bookingId);
-                            intent.putExtra("total_price", totalPriceVal);
-                            intent.putExtra("car_name", carName.getText().toString());
-                            startActivity(intent);
-                            finish();
-                        } else {
-                            String message = response.optString("message", getString(R.string.error_server));
-                            Toast.makeText(this, message, Toast.LENGTH_LONG).show();
-                        }
-                    } catch (JSONException e) {
-                        Toast.makeText(this, R.string.error_server, Toast.LENGTH_SHORT).show();
+                    boolean success = response.optBoolean("success", false);
+                    if (!success) {
+                        String msg = response.optString("message", "Server Error");
+                        Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
+                        return;
                     }
+
+                    int bookingId = response.optInt("booking_id", 0);
+
+                    Intent i = new Intent(BookingActivity.this, PaymentActivity.class);
+                    i.putExtra("booking_id", bookingId);
+                    i.putExtra("car_id", carId);
+                    i.putExtra("car_name", carNameValue);
+                    i.putExtra("total_days", daysCount);
+                    i.putExtra("total_price", totalPriceValue);
+                    i.putExtra("car_image", carImageUrl);
+                    startActivity(i);
+
+                    finish();
                 },
                 error -> {
                     showLoading(false);
                     Toast.makeText(this, R.string.error_network, Toast.LENGTH_LONG).show();
-                });
+                }
+        );
 
         ApiHelper.getInstance(this).addToRequestQueue(request);
     }

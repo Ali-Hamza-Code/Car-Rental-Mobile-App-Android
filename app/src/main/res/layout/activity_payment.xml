@@ -3,15 +3,15 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="@drawable/background"
     android:orientation="vertical">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="@color/blue"
-        app:titleTextColor="@color/white"
+        android:layout_height="wrap_content"
+        android:background="@drawable/background"
+        app:titleTextColor="@color/black"
         app:navigationIcon="@drawable/ic_back" />
 
     <ScrollView
@@ -44,7 +44,7 @@
                         android:text="Payment Summary"
                         android:textColor="@color/text_primary"
                         android:textSize="18sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold|italic" />
 
                     <View style="@style/Divider" android:layout_marginVertical="16dp" />
 
@@ -53,8 +53,18 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
-                        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Car" android:textColor="@color/text_secondary" />
-                        <TextView android:id="@+id/carName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/text_primary" android:textStyle="bold" />
+                        <TextView android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:text="Car"
+                            android:textColor="@color/text_secondary" />
+
+                        <TextView android:id="@+id/carName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/text_primary"
+                            android:textStyle="bold" />
+
                     </LinearLayout>
 
                     <!-- Total Price -->
@@ -63,8 +73,19 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:orientation="horizontal">
-                        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/total_price" android:textColor="@color/text_secondary" />
-                        <TextView android:id="@+id/totalPrice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/orange" android:textSize="20sp" android:textStyle="bold" />
+                        <TextView android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:text="total price"
+                            android:textColor="@color/text_secondary" />
+
+                        <TextView android:id="@+id/totalPrice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/orange"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
                     </LinearLayout>
 
                     <View style="@style/Divider" android:layout_marginVertical="16dp" />
@@ -74,8 +95,18 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
-                        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/wallet_balance" android:textColor="@color/text_secondary" />
-                        <TextView android:id="@+id/walletBalance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/text_primary" android:textStyle="bold" />
+                        <TextView android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:text="wallet balance"
+                            android:textColor="@color/text_secondary" />
+
+                        <TextView android:id="@+id/walletBalance"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/text_primary"
+                            android:textStyle="bold" />
+
                     </LinearLayout>
 
                     <!-- New Balance -->
@@ -84,8 +115,18 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:orientation="horizontal">
-                        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Balance After Payment" android:textColor="@color/text_secondary" />
-                        <TextView android:id="@+id/newBalance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/success" android:textStyle="bold" />
+                        <TextView android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:text="Balance After Payment"
+                            android:textColor="@color/text_secondary" />
+
+                        <TextView android:id="@+id/newBalance"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/success"
+                            android:textStyle="bold" />
+
                     </LinearLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
@@ -99,7 +140,7 @@
                 android:layout_marginTop="16dp"
                 android:padding="8dp"
                 android:text="Need more funds? Top up your wallet"
-                android:textColor="@color/blue" />
+                android:textColor="@color/black" />
 
         </LinearLayout>
     </ScrollView>
@@ -108,7 +149,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/background_dark"
+        android:background="@drawable/background"
         android:elevation="8dp"
         android:orientation="vertical"
         android:padding="16dp">
@@ -118,7 +159,7 @@
             style="@style/AccentButton"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:text="@string/pay_now" />
+            android:text="pay now" />
 
         <ProgressBar
             android:id="@+id/progressBar"

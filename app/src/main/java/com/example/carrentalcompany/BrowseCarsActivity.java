@@ -180,13 +180,15 @@ public class BrowseCarsActivity extends AppCompatActivity implements CarAdapter.
 
                                     JSONObject typeJson = typesArray.getJSONObject(i);
 
-                                    CarType type = new CarType(typeJson.getInt("id"), typeJson.getString("name"), typeJson.optString("description", ""));
+                                    CarType type = new CarType(typeJson.getInt("id"), typeJson.getString("name"),
+                                            typeJson.optString("description", ""));
 
                                     carTypes.add(type);
                                     typeNames.add(type.getName());
                                 }
 
-                                ArrayAdapter<String> adapter = new ArrayAdapter<>(BrowseCarsActivity.this, android.R.layout.simple_spinner_item, typeNames);
+                                ArrayAdapter<String> adapter = new ArrayAdapter<>(BrowseCarsActivity.this,
+                                        android.R.layout.simple_spinner_item, typeNames);
 
                                 adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
 
@@ -195,7 +197,7 @@ public class BrowseCarsActivity extends AppCompatActivity implements CarAdapter.
 
                         }
 
-                        catch (JSONException e) {
+                catch (JSONException e) {
 
                             e.printStackTrace();
                         }
@@ -241,20 +243,19 @@ public class BrowseCarsActivity extends AppCompatActivity implements CarAdapter.
 
                             if (response.getBoolean("success")) {
 
-
                                 List<Car> cars = parseCars(response.getJSONArray("cars"));
 
                                 updateUI(cars);
                             }
 
-                            else {
+                else {
 
                                 showEmptyView(true);
                             }
 
                         }
 
-                        catch (JSONException e) {
+                catch (JSONException e) {
 
                             Toast.makeText(BrowseCarsActivity.this, "Server Error", Toast.LENGTH_SHORT).show();
 

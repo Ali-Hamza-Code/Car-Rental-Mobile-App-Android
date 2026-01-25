@@ -11,10 +11,8 @@
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="@drawable/background"
-        app:titleTextColor="@color/white"
-        app:navigationIcon="@drawable/ic_back"/>
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"/>
 
     <!-- Balance Card -->
     <androidx.cardview.widget.CardView

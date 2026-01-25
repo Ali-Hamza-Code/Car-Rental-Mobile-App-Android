@@ -55,6 +55,7 @@ public class CarAdapter extends RecyclerView.Adapter<CarAdapter.CarViewHolder> {
     }
 
     class CarViewHolder extends RecyclerView.ViewHolder {
+
         CardView cardView;
         ImageView carImage;
         TextView carName, carType, carPrice, carDetails;
@@ -76,6 +77,7 @@ public class CarAdapter extends RecyclerView.Adapter<CarAdapter.CarViewHolder> {
             carName.setText(car.getName());
             carType.setText(car.getTypeName());
             carPrice.setText(car.getFormattedPrice());
+
             carDetails.setText(String.format("%d seats • %s • %s",
                     car.getSeats(),
                     car.getTransmission(),
@@ -97,16 +99,17 @@ public class CarAdapter extends RecyclerView.Adapter<CarAdapter.CarViewHolder> {
                 availabilityBadge.setBackgroundResource(R.drawable.badge_cancelled);
             }
 
-            // Load image with Glide
-            if (car.getImageUrl() != null && !car.getImageUrl().isEmpty()) {
+            // Default image (shown if there is no image URL or if loading fails)
+            carImage.setImageResource(R.drawable.car_placeholder);
+
+            // Load image with Glide if URL exists
+            if (car.getImageUrl() != null && !car.getImageUrl().trim().isEmpty()) {
                 Glide.with(context)
-                        .load(car.getImageUrl())
-                        .placeholder(R.drawable.ic_car_placeholder)
-                        .error(R.drawable.ic_car_placeholder)
+                        .load(car.getImageUrl().trim())
+                        .placeholder(R.drawable.car_placeholder)
+                        .error(R.drawable.car_placeholder)
                         .centerCrop()
                         .into(carImage);
-            } else {
-                carImage.setImageResource(R.drawable.ic_car_placeholder);
             }
 
             // Click listener

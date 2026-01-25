@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <resources>
+
     <!-- App -->
     <string name="BrothersForRent">RamallahRentals</string>
 
@@ -23,7 +24,8 @@
     <string name="search">Search</string>
     <string name="filter">Filter</string>
     <string name="refresh">Refresh</string>
-    
+    <string name="no_description">No description available</string>
+
     <!-- Auth -->
     <string name="login">Login</string>
     <string name="logout">Logout</string>

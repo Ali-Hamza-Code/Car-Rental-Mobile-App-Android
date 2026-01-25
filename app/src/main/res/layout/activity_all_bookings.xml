@@ -1,24 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="@drawable/background"
     android:orientation="vertical">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="@color/blue"
+        android:layout_height="wrap_content"
+        android:background="@drawable/background"
         app:titleTextColor="@color/white"
-        app:navigationIcon="@drawable/ic_back" />
+        app:navigationIcon="@drawable/ic_back"/>
 
-    <!-- Filter -->
+    <!--Filter-->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/background_dark"
+        android:background="@color/white"
         android:elevation="4dp"
         android:padding="16dp"
         android:orientation="vertical">
@@ -28,14 +30,16 @@
             android:layout_height="wrap_content"
             android:text="Filter by Status"
             android:textColor="@color/text_secondary"
-            android:textSize="12sp" />
+            android:textStyle="bold|italic"
+            android:textSize="14sp"/>
 
         <Spinner
             android:id="@+id/statusSpinner"
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:layout_marginTop="4dp"
-            android:background="@drawable/bg_spinner" />
+            android:background="@drawable/bg_spinner"/>
+
     </LinearLayout>
 
     <FrameLayout

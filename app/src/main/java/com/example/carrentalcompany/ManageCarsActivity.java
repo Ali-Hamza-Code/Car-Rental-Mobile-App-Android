@@ -14,6 +14,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.example.carrentalcompany.adapters.CarAdapter;
 import com.example.carrentalcompany.helpers.ApiHelper;
@@ -27,14 +29,19 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Manage Cars Activity - View and manage all cars (Manager only)
- */
-public class ManageCarsActivity extends AppCompatActivity implements CarAdapter.OnCarClickListener {
+// Manage Cars Activity
+// View And Manage All Cars (Manager Only)
+public class ManageCarsActivity extends AppCompatActivity
+        implements CarAdapter.OnCarClickListener {
 
+    // Toolbar
     private Toolbar toolbar;
+
+    // RecyclerView Components
     private RecyclerView carsRecycler;
     private CarAdapter carAdapter;
+
+    // Other UI Components
     private SwipeRefreshLayout swipeRefresh;
     private ProgressBar progressBar;
     private TextView emptyView;
@@ -42,23 +49,40 @@ public class ManageCarsActivity extends AppCompatActivity implements CarAdapter.
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
+        // Call Parent onCreate
         super.onCreate(savedInstanceState);
+
+        // Set Layout
         setContentView(R.layout.activity_manage_cars);
 
+        // Initialize Views
         initViews();
+
+        // Setup Toolbar
         setupToolbar();
+
+        // Setup RecyclerView
         setupRecyclerView();
+
+        // Setup Buttons And Refresh
         setupListeners();
+
+        // Load Cars From Server
         loadCars();
     }
 
     @Override
     protected void onResume() {
+
         super.onResume();
+        // Reload Cars When Returning To Screen
         loadCars();
     }
 
+    // Link Java Variables With XML Views
     private void initViews() {
+
         toolbar = findViewById(R.id.toolbar);
         carsRecycler = findViewById(R.id.carsRecycler);
         swipeRefresh = findViewById(R.id.swipeRefresh);
@@ -67,78 +91,163 @@ public class ManageCarsActivity extends AppCompatActivity implements CarAdapter.
         fab = findViewById(R.id.fab);
     }
 
+    // Setup Toolbar Title And Back Button
     private void setupToolbar() {
+
         setSupportActionBar(toolbar);
+
         if (getSupportActionBar() != null) {
+
+            getSupportActionBar().setTitle("Manage Cars");
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle(R.string.manage_cars);
         }
-        toolbar.setNavigationOnClickListener(v -> finish());
+
+        toolbar.setNavigationOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+                finish();
+            }
+
+        });
     }
 
+    // Setup RecyclerView And Adapter
     private void setupRecyclerView() {
+
         carAdapter = new CarAdapter(this, this);
         carsRecycler.setLayoutManager(new LinearLayoutManager(this));
         carsRecycler.setAdapter(carAdapter);
     }
 
+    // Setup Buttons And Swipe Refresh
     private void setupListeners() {
-        swipeRefresh.setOnRefreshListener(this::loadCars);
-        swipeRefresh.setColorSchemeResources(R.color.blue, R.color.orange);
 
-        fab.setOnClickListener(v -> startActivity(new Intent(this, AddEditCarActivity.class)));
+        // Swipe To Refresh Cars List
+        swipeRefresh.setOnRefreshListener(
+                new SwipeRefreshLayout.OnRefreshListener() {
+                    @Override
+                    public void onRefresh() {
+                        loadCars();
+                    }
+                });
+
+        // Add New Car Button
+        fab.setOnClickListener(new View.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+                startActivity(
+                        new Intent(
+                                ManageCarsActivity.this,
+                                AddEditCarActivity.class));
+            }
+
+        });
     }
 
+    // Load Cars From API
     private void loadCars() {
+
         showLoading(true);
 
-        JsonObjectRequest request = new JsonObjectRequest(
-                Request.Method.GET,
-                ApiHelper.URL_GET_CARS,
-                null,
-                response -> {
-                    showLoading(false);
-                    try {
-                        if (response.getBoolean("success")) {
-                            List<Car> cars = parseCars(response.getJSONArray("cars"));
-                            if (cars.isEmpty()) {
-                                showEmptyView(true);
-                            } else {
-                                showEmptyView(false);
-                                carAdapter.setCarList(cars);
+        JsonObjectRequest request =
+                new JsonObjectRequest(
+                        Request.Method.GET,
+                        ApiHelper.URL_GET_CARS,
+                        null,
+                        new Response.Listener<JSONObject>() {
+
+                            @Override
+                            public void onResponse(JSONObject response) {
+
+                                showLoading(false);
+
+                                try {
+
+                                    if (response.getBoolean("success")) {
+
+                                        List<Car> cars =
+                                                parseCars(
+                                                        response.getJSONArray("cars"));
+
+                                        if (cars.isEmpty()) {
+
+                                            carAdapter.setCarList(new ArrayList<>());
+                                            showEmptyView(true);
+                                        }
+
+                                        else {
+
+                                            showEmptyView(false);
+                                            carAdapter.setCarList(cars);
+                                        }
+                                    }
+
+                                    else {
+
+                                        carAdapter.setCarList(new ArrayList<>());
+                                        showEmptyView(true);
+                                    }
+
+                                }
+
+                                catch (JSONException e) {
+
+                                    Toast.makeText(
+                                            ManageCarsActivity.this,
+                                            "Server Error",
+                                            Toast.LENGTH_SHORT).show();
+
+                                    carAdapter.setCarList(new ArrayList<>());
+                                    showEmptyView(true);
+                                }
                             }
-                        } else {
-                            showEmptyView(true);
-                        }
-                    } catch (JSONException e) {
-                        Toast.makeText(this, R.string.error_server, Toast.LENGTH_SHORT).show();
-                        showEmptyView(true);
-                    }
-                },
-                error -> {
-                    showLoading(false);
-                    Toast.makeText(this, R.string.error_network, Toast.LENGTH_LONG).show();
-                    showEmptyView(true);
-                });
+                        },
+
+                        new Response.ErrorListener() {
+
+                            @Override
+                            public void onErrorResponse(VolleyError error) {
+
+                                showLoading(false);
+
+                                Toast.makeText(
+                                        ManageCarsActivity.this,
+                                        "Network Error",
+                                        Toast.LENGTH_LONG).show();
+
+                                carAdapter.setCarList(new ArrayList<>());
+                                showEmptyView(true);
+                            }
+                        });
 
         ApiHelper.getInstance(this).addToRequestQueue(request);
     }
 
-    private List<Car> parseCars(JSONArray carsArray) throws JSONException {
+    // Convert JSON Array To List<Car>
+    private List<Car> parseCars(JSONArray carsArray)
+            throws JSONException {
+
         List<Car> cars = new ArrayList<>();
+
         for (int i = 0; i < carsArray.length(); i++) {
-            JSONObject carJson = carsArray.getJSONObject(i);
+
+            JSONObject carJson =
+                    carsArray.getJSONObject(i);
+
             Car car = new Car();
+
             car.setId(carJson.getInt("id"));
-            car.setName(carJson.getString("name"));
+            car.setName(carJson.optString("name", ""));
             car.setTypeId(carJson.optInt("type_id", 0));
-            car.setTypeName(carJson.optString("type_name", ""));
-            car.setBrand(carJson.getString("brand"));
-            car.setModel(carJson.getString("model"));
-            car.setYear(carJson.getInt("year"));
+            car.setTypeName(carJson.optString("type_name", "Unknown"));
+            car.setBrand(carJson.optString("brand", ""));
+            car.setModel(carJson.optString("model", ""));
+            car.setYear(carJson.optInt("year", 0));
             car.setColor(carJson.optString("color", ""));
-            car.setLicensePlate(carJson.getString("license_plate"));
-            car.setDailyPrice(carJson.getDouble("daily_price"));
+            car.setLicensePlate(carJson.optString("license_plate", ""));
+            car.setDailyPrice(carJson.optDouble("daily_price", 0));
             car.setImageUrl(carJson.optString("image_url", ""));
             car.setDescription(carJson.optString("description", ""));
             car.setSeats(carJson.optInt("seats", 5));
@@ -146,24 +255,36 @@ public class ManageCarsActivity extends AppCompatActivity implements CarAdapter.
             car.setTransmission(carJson.optString("transmission", "automatic"));
             car.setAvailable(carJson.optInt("is_available", 1) == 1);
             car.setFeatured(carJson.optInt("is_featured", 0) == 1);
+
             cars.add(car);
         }
+
         return cars;
     }
 
+    // Show Or Hide Loading
     private void showLoading(boolean show) {
+
         swipeRefresh.setRefreshing(false);
         progressBar.setVisibility(show ? View.VISIBLE : View.GONE);
     }
 
+    // Show Or Hide Empty View
     private void showEmptyView(boolean show) {
+
         emptyView.setVisibility(show ? View.VISIBLE : View.GONE);
         carsRecycler.setVisibility(show ? View.GONE : View.VISIBLE);
     }
 
+    // Handle Car Item Click
     @Override
     public void onCarClick(Car car) {
-        Intent intent = new Intent(this, AddEditCarActivity.class);
+
+        Intent intent =
+                new Intent(
+                        ManageCarsActivity.this,
+                        AddEditCarActivity.class);
+
         intent.putExtra("car_id", car.getId());
         intent.putExtra("car_name", car.getName());
         intent.putExtra("car_type_id", car.getTypeId());
@@ -180,6 +301,7 @@ public class ManageCarsActivity extends AppCompatActivity implements CarAdapter.
         intent.putExtra("car_image", car.getImageUrl());
         intent.putExtra("car_available", car.isAvailable());
         intent.putExtra("car_featured", car.isFeatured());
+
         startActivity(intent);
     }
 }

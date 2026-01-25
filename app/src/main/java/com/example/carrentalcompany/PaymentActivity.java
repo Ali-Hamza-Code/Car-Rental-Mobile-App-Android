@@ -18,20 +18,18 @@ import com.example.carrentalcompany.helpers.SessionManager;
 
 import org.json.JSONException;
 import org.json.JSONObject;
-
-/**
- * Payment Activity - Process payment from wallet for a booking
- */
 public class PaymentActivity extends AppCompatActivity {
-
     private Toolbar toolbar;
-    private TextView carNameText, totalPriceText, walletBalanceText, newBalanceText;
+    private TextView carNameText;
+    private TextView totalPriceText;
+    private TextView walletBalanceText;
+    private TextView newBalanceText;
     private Button payButton;
     private ProgressBar progressBar;
-
     private SessionManager sessionManager;
     private int bookingId;
     private double totalPrice;
+    private String carName;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,18 +38,23 @@ public class PaymentActivity extends AppCompatActivity {
 
         sessionManager = new SessionManager(this);
 
-        initViews();
+        bindViews();
         setupToolbar();
-        loadPaymentDetails();
         setupListeners();
+
+        // Load data and show it
+        readIntentData();
+        updateUI();
     }
 
-    private void initViews() {
+    private void bindViews() {
         toolbar = findViewById(R.id.toolbar);
+
         carNameText = findViewById(R.id.carName);
         totalPriceText = findViewById(R.id.totalPrice);
         walletBalanceText = findViewById(R.id.walletBalance);
         newBalanceText = findViewById(R.id.newBalance);
+
         payButton = findViewById(R.id.payButton);
         progressBar = findViewById(R.id.progressBar);
     }
@@ -65,12 +68,29 @@ public class PaymentActivity extends AppCompatActivity {
         toolbar.setNavigationOnClickListener(v -> finish());
     }
 
-    private void loadPaymentDetails() {
+    private void setupListeners() {
+        // Pay button
+        payButton.setOnClickListener(v -> processPayment());
+
+        // Go to wallet top up screen
+        findViewById(R.id.topupLink).setOnClickListener(v -> {
+            startActivity(new Intent(this, WalletActivity.class));
+        });
+    }
+
+    // Read booking info passed from previous screen
+
+    private void readIntentData() {
         Intent intent = getIntent();
         bookingId = intent.getIntExtra("booking_id", 0);
         totalPrice = intent.getDoubleExtra("total_price", 0);
-        String carName = intent.getStringExtra("car_name");
+        carName = intent.getStringExtra("car_name");
+        if (carName == null) carName = "";
+    }
 
+    // Update all texts (car name, total price, wallet balance, new balance)
+
+    private void updateUI() {
         carNameText.setText(carName);
         totalPriceText.setText(String.format("$%.2f", totalPrice));
 
@@ -80,75 +100,82 @@ public class PaymentActivity extends AppCompatActivity {
         double newBalance = walletBalance - totalPrice;
         newBalanceText.setText(String.format("$%.2f", newBalance));
 
+        // If balance is not enough, disable pay button
         if (newBalance < 0) {
             newBalanceText.setTextColor(getResources().getColor(R.color.red, null));
             payButton.setEnabled(false);
             payButton.setText(R.string.insufficient_balance);
+        } else {
+            // restore normal state
+            newBalanceText.setTextColor(getResources().getColor(android.R.color.black, null));
+            payButton.setEnabled(true);
+            payButton.setText("Pay");
         }
-    }
-
-    private void setupListeners() {
-        payButton.setOnClickListener(v -> processPayment());
-
-        findViewById(R.id.topupLink).setOnClickListener(v -> {
-            Intent intent = new Intent(this, WalletActivity.class);
-            startActivity(intent);
-        });
     }
 
     private void processPayment() {
         showLoading(true);
 
-        JSONObject requestBody = new JSONObject();
+        JSONObject body = new JSONObject();
         try {
-            requestBody.put("user_id", sessionManager.getUserId());
-            requestBody.put("booking_id", bookingId);
+            body.put("user_id", sessionManager.getUserId());
+            body.put("booking_id", bookingId);
         } catch (JSONException e) {
-            e.printStackTrace();
+            showLoading(false);
+            Toast.makeText(this, R.string.error_server, Toast.LENGTH_SHORT).show();
+            return;
         }
 
         JsonObjectRequest request = new JsonObjectRequest(
                 Request.Method.POST,
                 ApiHelper.URL_WALLET_PAY,
-                requestBody,
+                body,
                 response -> {
                     showLoading(false);
-                    try {
-                        if (response.getBoolean("success")) {
-                            double newBalance = response.getDouble("new_balance");
-                            sessionManager.updateWalletBalance(newBalance);
-
-                            Toast.makeText(this, R.string.payment_successful, Toast.LENGTH_SHORT).show();
-
-                            // Go to bookings
-                            Intent intent = new Intent(this, MyBookingsActivity.class);
-                            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                            startActivity(intent);
-                            finish();
-                        } else {
-                            String message = response.optString("message", getString(R.string.error_server));
-                            Toast.makeText(this, message, Toast.LENGTH_LONG).show();
-                        }
-                    } catch (JSONException e) {
-                        Toast.makeText(this, R.string.error_server, Toast.LENGTH_SHORT).show();
-                    }
+                    handlePaymentResponse(response);
                 },
                 error -> {
                     showLoading(false);
                     Toast.makeText(this, R.string.error_network, Toast.LENGTH_LONG).show();
-                });
+                }
+        );
 
         ApiHelper.getInstance(this).addToRequestQueue(request);
+    }
+
+    private void handlePaymentResponse(JSONObject response) {
+        try {
+            if (response.getBoolean("success")) {
+                // Update wallet balance saved in session
+                double newBalance = response.getDouble("new_balance");
+                sessionManager.updateWalletBalance(newBalance);
+
+                Toast.makeText(this, R.string.payment_successful, Toast.LENGTH_SHORT).show();
+
+                // Go back to bookings list
+                Intent i = new Intent(this, MyBookingsActivity.class);
+                i.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                startActivity(i);
+                finish();
+
+            } else {
+                String msg = response.optString("message", getString(R.string.error_server));
+                Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
+            }
+        } catch (JSONException e) {
+            Toast.makeText(this, R.string.error_server, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void showLoading(boolean show) {
         progressBar.setVisibility(show ? View.VISIBLE : View.GONE);
         payButton.setEnabled(!show);
     }
-
     @Override
     protected void onResume() {
         super.onResume();
-        loadPaymentDetails();
+        // If user topped up wallet then returned, refresh balance
+        readIntentData();
+        updateUI();
     }
 }

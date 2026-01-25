@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background">
+    android:background="@drawable/background">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
@@ -38,6 +38,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:scaleType="centerCrop"
+                    android:src="@drawable/car_placeholder"
                     android:contentDescription="@string/cd_car_image" />
 
                 <TextView
@@ -115,9 +116,9 @@
                         android:id="@+id/carDescription"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:lineSpacingExtra="4dp"
                         android:textColor="@color/text_secondary"
-                        android:textSize="14sp"
-                        android:lineSpacingExtra="4dp" />
+                        android:textSize="14sp" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
@@ -140,7 +141,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Specifications"
+                        android:text="exp"
                         android:textColor="@color/text_primary"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -159,8 +160,17 @@
                             android:layout_columnWeight="1"
                             android:layout_margin="8dp"
                             android:orientation="vertical">
-                            <TextView android:text="@string/brand" style="@style/TextCaption" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-                            <TextView android:id="@+id/carBrand" style="@style/TextBody" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/brand"
+                                style="@style/TextCaption" />
+                            <TextView
+                                android:id="@+id/carBrand"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textStyle="bold"
+                                style="@style/TextBody" />
                         </LinearLayout>
 
                         <!-- Model -->
@@ -170,8 +180,17 @@
                             android:layout_columnWeight="1"
                             android:layout_margin="8dp"
                             android:orientation="vertical">
-                            <TextView android:text="@string/model" style="@style/TextCaption" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-                            <TextView android:id="@+id/carModel" style="@style/TextBody" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/model"
+                                style="@style/TextCaption" />
+                            <TextView
+                                android:id="@+id/carModel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textStyle="bold"
+                                style="@style/TextBody" />
                         </LinearLayout>
 
                         <!-- Year -->
@@ -181,8 +200,17 @@
                             android:layout_columnWeight="1"
                             android:layout_margin="8dp"
                             android:orientation="vertical">
-                            <TextView android:text="@string/year" style="@style/TextCaption" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-                            <TextView android:id="@+id/carYear" style="@style/TextBody" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/year"
+                                style="@style/TextCaption" />
+                            <TextView
+                                android:id="@+id/carYear"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textStyle="bold"
+                                style="@style/TextBody" />
                         </LinearLayout>
 
                         <!-- Color -->
@@ -192,8 +220,17 @@
                             android:layout_columnWeight="1"
                             android:layout_margin="8dp"
                             android:orientation="vertical">
-                            <TextView android:text="@string/color" style="@style/TextCaption" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-                            <TextView android:id="@+id/carColor" style="@style/TextBody" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/color"
+                                style="@style/TextCaption" />
+                            <TextView
+                                android:id="@+id/carColor"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textStyle="bold"
+                                style="@style/TextBody" />
                         </LinearLayout>
 
                         <!-- Seats -->
@@ -203,8 +240,17 @@
                             android:layout_columnWeight="1"
                             android:layout_margin="8dp"
                             android:orientation="vertical">
-                            <TextView android:text="@string/seats" style="@style/TextCaption" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-                            <TextView android:id="@+id/carSeats" style="@style/TextBody" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/seats"
+                                style="@style/TextCaption" />
+                            <TextView
+                                android:id="@+id/carSeats"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textStyle="bold"
+                                style="@style/TextBody" />
                         </LinearLayout>
 
                         <!-- Fuel -->
@@ -214,8 +260,17 @@
                             android:layout_columnWeight="1"
                             android:layout_margin="8dp"
                             android:orientation="vertical">
-                            <TextView android:text="@string/fuel_type" style="@style/TextCaption" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-                            <TextView android:id="@+id/carFuel" style="@style/TextBody" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/fuel_type"
+                                style="@style/TextCaption" />
+                            <TextView
+                                android:id="@+id/carFuel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textStyle="bold"
+                                style="@style/TextBody" />
                         </LinearLayout>
 
                         <!-- Transmission -->
@@ -225,9 +280,19 @@
                             android:layout_columnWeight="1"
                             android:layout_margin="8dp"
                             android:orientation="vertical">
-                            <TextView android:text="@string/transmission" style="@style/TextCaption" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-                            <TextView android:id="@+id/carTransmission" style="@style/TextBody" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/transmission"
+                                style="@style/TextCaption" />
+                            <TextView
+                                android:id="@+id/carTransmission"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textStyle="bold"
+                                style="@style/TextBody" />
                         </LinearLayout>
+
                     </GridLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>

@@ -164,7 +164,10 @@ public class MainActivity extends AppCompatActivity {
                                 JSONObject user = response.getJSONObject("user");
 
                                 // Create User Session
-                                sessionManager.createSession(user.getInt("id"), user.getString("email"), user.getString("full_name"), user.optString("phone", ""), user.getString("role"), user.optDouble("wallet_balance", 0), user.optString("profile_image", ""));
+                                sessionManager.createSession(user.getInt("id"), user.getString("email"),
+                                        user.getString("full_name"), user.optString("phone", ""),
+                                        user.getString("role"), user.optDouble("wallet_balance", 0),
+                                        user.optString("profile_image", ""));
 
                                 // Show Success Message
                                 Toast.makeText(MainActivity.this, "Login Successful", Toast.LENGTH_SHORT).show();
@@ -173,7 +176,7 @@ public class MainActivity extends AppCompatActivity {
                                 navigateToDashboard();
                             }
 
-                            else {
+                else {
 
                                 // Login Failed
                                 Toast.makeText(MainActivity.this, "Login Failed", Toast.LENGTH_LONG).show();
@@ -181,7 +184,7 @@ public class MainActivity extends AppCompatActivity {
 
                         }
 
-                        catch (JSONException e) {
+                catch (JSONException e) {
 
                             Toast.makeText(MainActivity.this, "Server Error", Toast.LENGTH_LONG).show();
                         }
@@ -198,8 +201,7 @@ public class MainActivity extends AppCompatActivity {
                         // Show Network Error
                         Toast.makeText(MainActivity.this, "Network Error", Toast.LENGTH_LONG).show();
                     }
-                }
-        );
+                });
 
         // Add Request To Queue
         ApiHelper.getInstance(this).addToRequestQueue(request);

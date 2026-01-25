@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="@drawable/background"
     android:orientation="vertical">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="@color/blue"
-        app:titleTextColor="@color/white"
-        app:navigationIcon="@drawable/ic_back" />
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"/>
 
     <ScrollView
         android:layout_width="match_parent"
@@ -22,10 +22,11 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Basic Info Card -->
+            <!--Basic Info Card-->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -38,28 +39,110 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <TextView style="@style/TextSubtitle" android:text="Basic Information" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="12dp" />
+                    <TextView
+                        android:text="Basic Information"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:textSize="18sp"
+                        android:textColor="@color/black"
+                        android:textStyle="bold|italic"/>
 
-                    <EditText android:id="@+id/nameInput" android:layout_width="match_parent" android:layout_height="48dp" android:hint="Car Name *" android:background="@drawable/bg_spinner" android:paddingHorizontal="12dp" android:layout_marginBottom="8dp" />
-                    
-                    <TextView android:text="Car Type" style="@style/TextCaption" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-                    <Spinner android:id="@+id/typeSpinner" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_spinner" android:layout_marginBottom="8dp" />
+                    <EditText
+                        android:id="@+id/nameInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:hint="Car Name *"
+                        android:background="@drawable/bg_spinner"
+                        android:paddingHorizontal="12dp"
+                        android:layout_marginBottom="8dp"/>
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                        <EditText android:id="@+id/brandInput" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:hint="Brand *" android:background="@drawable/bg_spinner" android:paddingHorizontal="12dp" android:layout_marginEnd="4dp" />
-                        <EditText android:id="@+id/modelInput" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:hint="Model *" android:background="@drawable/bg_spinner" android:paddingHorizontal="12dp" android:layout_marginStart="4dp" />
+                    <TextView
+                        android:text="Car Type"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="18sp"
+                        android:textColor="@color/black"
+                        android:textStyle="bold|italic"/>
+
+                    <Spinner
+                        android:id="@+id/typeSpinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_spinner"
+                        android:layout_marginBottom="8dp"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <EditText
+                            android:id="@+id/brandInput"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="48dp"
+                            android:hint="Brand *"
+                            android:background="@drawable/bg_spinner"
+                            android:paddingHorizontal="12dp"
+                            android:layout_marginEnd="4dp"/>
+
+                        <EditText
+                            android:id="@+id/modelInput"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="48dp"
+                            android:hint="Model *"
+                            android:background="@drawable/bg_spinner"
+                            android:paddingHorizontal="12dp"
+                            android:layout_marginStart="4dp"/>
+
                     </LinearLayout>
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
-                        <EditText android:id="@+id/yearInput" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:hint="Year *" android:inputType="number" android:background="@drawable/bg_spinner" android:paddingHorizontal="12dp" android:layout_marginEnd="4dp" />
-                        <EditText android:id="@+id/colorInput" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:hint="Color" android:background="@drawable/bg_spinner" android:paddingHorizontal="12dp" android:layout_marginStart="4dp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="8dp">
+
+                        <EditText
+                            android:id="@+id/yearInput"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="48dp"
+                            android:hint="Year *"
+                            android:inputType="number"
+                            android:background="@drawable/bg_spinner"
+                            android:paddingHorizontal="12dp"
+                            android:layout_marginEnd="4dp"/>
+
+                        <EditText
+                            android:id="@+id/colorInput"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="48dp"
+                            android:hint="Color *"
+                            android:background="@drawable/bg_spinner"
+                            android:paddingHorizontal="12dp"
+                            android:layout_marginStart="4dp"/>
+
                     </LinearLayout>
 
-                    <EditText android:id="@+id/licensePlateInput" android:layout_width="match_parent" android:layout_height="48dp" android:hint="License Plate *" android:background="@drawable/bg_spinner" android:paddingHorizontal="12dp" android:layout_marginTop="8dp" android:inputType="textCapCharacters" />
+                    <EditText
+                        android:id="@+id/licensePlateInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:hint="License Plate *"
+                        android:background="@drawable/bg_spinner"
+                        android:paddingHorizontal="12dp"
+                        android:layout_marginTop="8dp"
+                        android:inputType="textCapCharacters"/>
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
-            <!-- Specs Card -->
+            <!--Specs Card-->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -73,27 +156,98 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <TextView style="@style/TextSubtitle" android:text="Specifications" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="12dp" />
+                    <TextView
+                        android:text="Specifications"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:textSize="18sp"
+                        android:textColor="@color/black"
+                        android:textStyle="bold|italic"/>
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                        <EditText android:id="@+id/priceInput" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:hint="Daily Price ($) *" android:inputType="numberDecimal" android:background="@drawable/bg_spinner" android:paddingHorizontal="12dp" android:layout_marginEnd="4dp" />
-                        <EditText android:id="@+id/seatsInput" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:hint="Seats" android:inputType="number" android:background="@drawable/bg_spinner" android:paddingHorizontal="12dp" android:layout_marginStart="4dp" android:text="5" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <EditText android:id="@+id/priceInput"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="48dp"
+                            android:hint="Daily Price ($) *"
+                            android:inputType="numberDecimal"
+                            android:background="@drawable/bg_spinner"
+                            android:paddingHorizontal="12dp"
+                            android:layout_marginEnd="4dp"/>
+
+                        <EditText
+                            android:id="@+id/seatsInput"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="48dp"
+                            android:hint="Seats *"
+                            android:inputType="number"
+                            android:background="@drawable/bg_spinner"
+                            android:paddingHorizontal="12dp"
+                            android:layout_marginStart="4dp"
+                            android:text="5"/>
+
                     </LinearLayout>
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
-                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginEnd="4dp">
-                            <TextView android:text="Fuel Type" style="@style/TextCaption" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-                            <Spinner android:id="@+id/fuelSpinner" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_spinner" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="8dp">
+
+                        <LinearLayout android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginEnd="4dp">
+
+                            <TextView
+                                android:text="Fuel Type"
+                                style="@style/TextCaption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"/>
+
+                            <Spinner
+                                android:id="@+id/fuelSpinner"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:background="@drawable/bg_spinner"/>
+
                         </LinearLayout>
-                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="4dp">
-                            <TextView android:text="Transmission" style="@style/TextCaption" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-                            <Spinner android:id="@+id/transmissionSpinner" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_spinner" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginStart="4dp">
+
+                            <TextView
+                                android:text="Transmission"
+                                style="@style/TextCaption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"/>
+
+                            <Spinner
+                                android:id="@+id/transmissionSpinner"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:background="@drawable/bg_spinner"/>
+
                         </LinearLayout>
+
                     </LinearLayout>
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
-            <!-- Details Card -->
+            <!--Details Card-->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -107,27 +261,77 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <TextView style="@style/TextSubtitle" android:text="Additional Details" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="12dp" />
+                    <TextView
+                        android:text="Additional Details"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:textSize="18sp"
+                        android:textColor="@color/black"
+                        android:textStyle="bold|italic"/>
 
-                    <EditText android:id="@+id/descriptionInput" android:layout_width="match_parent" android:layout_height="100dp" android:hint="Description" android:background="@drawable/bg_spinner" android:padding="12dp" android:gravity="top" android:inputType="textMultiLine" />
+                    <EditText
+                        android:id="@+id/descriptionInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="100dp"
+                        android:hint="Description *"
+                        android:background="@drawable/bg_spinner"
+                        android:padding="12dp"
+                        android:gravity="top"
+                        android:inputType="textMultiLine"/>
 
-                    <EditText android:id="@+id/imageUrlInput" android:layout_width="match_parent" android:layout_height="48dp" android:hint="Image URL" android:background="@drawable/bg_spinner" android:paddingHorizontal="12dp" android:layout_marginTop="8dp" android:inputType="textUri" />
+                    <EditText
+                        android:id="@+id/imageUrlInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:hint="Image URL *"
+                        android:background="@drawable/bg_spinner"
+                        android:paddingHorizontal="12dp"
+                        android:layout_marginTop="8dp"
+                        android:inputType="textUri"/>
 
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="16dp">
-                        <Switch android:id="@+id/availableSwitch" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Available" android:checked="true" />
-                        <Switch android:id="@+id/featuredSwitch" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Featured" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="16dp">
+
+                        <Switch
+                            android:id="@+id/availableSwitch"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:text="Available"
+                            android:textSize="18sp"
+                            android:textColor="@color/black"
+                            android:textStyle="bold|italic"
+                            android:checked="true"/>
+
+                        <Switch
+                            android:id="@+id/featuredSwitch"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:text="Featured"
+                            android:textSize="18sp"
+                            android:textColor="@color/black"
+                            android:textStyle="bold|italic"/>
+
                     </LinearLayout>
+
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
         </LinearLayout>
+
     </ScrollView>
 
-    <!-- Buttons -->
+    <!--Buttons-->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/background_dark"
+        android:background="@android:color/transparent"
         android:elevation="8dp"
         android:orientation="vertical"
         android:padding="16dp">
@@ -137,7 +341,7 @@
             style="@style/PrimaryButton"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:text="@string/save" />
+            android:text="save"/>
 
         <Button
             android:id="@+id/deleteButton"
@@ -148,7 +352,7 @@
             android:text="@string/delete"
             android:textColor="@color/red"
             app:strokeColor="@color/red"
-            android:visibility="gone" />
+            android:visibility="gone"/>
 
         <ProgressBar
             android:id="@+id/progressBar"
@@ -156,7 +360,8 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:layout_marginTop="8dp"
-            android:visibility="gone" />
+            android:visibility="gone"/>
+
     </LinearLayout>
 
 </LinearLayout>

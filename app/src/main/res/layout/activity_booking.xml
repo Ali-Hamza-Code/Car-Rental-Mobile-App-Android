@@ -3,21 +3,25 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@drawable/background">
 
+    <!-- Toolbar -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/blue"
+        android:background="@android:color/transparent"
         app:titleTextColor="@color/white"
-        app:navigationIcon="@drawable/ic_back" />
+        app:navigationIcon="@drawable/back_icon"
+        android:elevation="0dp" />
 
+    <!-- Content -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -48,15 +52,15 @@
                         android:id="@+id/carName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="center_vertical"
                         android:layout_marginStart="12dp"
-                        android:textColor="@color/text_primary"
+                        android:layout_gravity="center_vertical"
                         android:textSize="16sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:textColor="@color/text_primary" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Date/Time Card -->
+            <!-- Date & Time Card -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -70,26 +74,24 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <!-- Pickup -->
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/pickup_date"
+                        android:text="Pickup Date"
+                        android:textSize="12sp"
                         android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_marginTop="8dp">
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
 
                         <TextView
                             android:id="@+id/pickupDateText"
                             android:layout_width="0dp"
                             android:layout_height="48dp"
                             android:layout_weight="1"
-                            android:background="@drawable/bg_spinner"
                             android:gravity="center_vertical"
                             android:paddingHorizontal="12dp"
                             android:textColor="@color/text_primary" />
@@ -99,32 +101,29 @@
                             android:layout_width="100dp"
                             android:layout_height="48dp"
                             android:layout_marginStart="8dp"
-                            android:background="@drawable/bg_spinner"
                             android:gravity="center"
                             android:textColor="@color/text_primary" />
                     </LinearLayout>
 
-                    <!-- Dropoff -->
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:text="@string/dropoff_date"
+                        android:text="Drop-off Date"
+                        android:textSize="12sp"
                         android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
+                        android:layout_marginTop="16dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_marginTop="8dp">
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
 
                         <TextView
                             android:id="@+id/dropoffDateText"
                             android:layout_width="0dp"
                             android:layout_height="48dp"
                             android:layout_weight="1"
-                            android:background="@drawable/bg_spinner"
                             android:gravity="center_vertical"
                             android:paddingHorizontal="12dp"
                             android:textColor="@color/text_primary" />
@@ -134,7 +133,6 @@
                             android:layout_width="100dp"
                             android:layout_height="48dp"
                             android:layout_marginStart="8dp"
-                            android:background="@drawable/bg_spinner"
                             android:gravity="center"
                             android:textColor="@color/text_primary" />
                     </LinearLayout>
@@ -156,33 +154,33 @@
                     android:padding="16dp">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/pickup_location"
+                        android:text="Pickup Location"
+                        android:textSize="12sp"
                         android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
 
                     <Spinner
                         android:id="@+id/pickupLocationSpinner"
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
                         android:layout_marginTop="8dp"
-                        android:background="@drawable/bg_spinner" />
+                        />
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:text="@string/dropoff_location"
+                        android:text="Drop-off Location"
+                        android:textSize="12sp"
                         android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
+                        android:layout_marginTop="16dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
 
                     <Spinner
                         android:id="@+id/dropoffLocationSpinner"
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
                         android:layout_marginTop="8dp"
-                        android:background="@drawable/bg_spinner" />
+                        />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
@@ -201,20 +199,19 @@
                     android:padding="16dp">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/notes"
+                        android:text="Notes"
+                        android:textSize="12sp"
                         android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
 
                     <EditText
                         android:id="@+id/notesInput"
                         android:layout_width="match_parent"
                         android:layout_height="100dp"
                         android:layout_marginTop="8dp"
-                        android:background="@drawable/bg_spinner"
                         android:gravity="top"
-                        android:hint="@string/optional_notes"
+                        android:hint="Booking Confirmed!"
                         android:inputType="textMultiLine"
                         android:padding="12dp" />
                 </LinearLayout>
@@ -242,43 +239,43 @@
                         android:orientation="vertical">
 
                         <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/total_days"
+                            android:text="Total Days"
+                            android:textSize="12sp"
                             android:textColor="@color/white"
-                            android:textSize="12sp" />
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
 
                         <TextView
                             android:id="@+id/totalDays"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
                             android:text="1 day"
-                            android:textColor="@color/white"
                             android:textSize="18sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            android:textColor="@color/white"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
                     </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:gravity="end"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        android:gravity="end">
 
                         <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/total_price"
+                            android:text="Total Price"
+                            android:textSize="12sp"
                             android:textColor="@color/white"
-                            android:textSize="12sp" />
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
 
                         <TextView
                             android:id="@+id/totalPrice"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
                             android:text="$0.00"
-                            android:textColor="@color/white"
                             android:textSize="24sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            android:textColor="@color/white"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
                     </LinearLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
@@ -290,24 +287,24 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/background_dark"
-        android:elevation="8dp"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="16dp"
+        android:elevation="8dp"
+        android:background="@android:color/transparent">
 
         <Button
             android:id="@+id/proceedButton"
             style="@style/AccentButton"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:text="@string/proceed_to_payment" />
+            android:text="Proceed to Payment" />
 
         <ProgressBar
             android:id="@+id/progressBar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
             android:layout_marginTop="8dp"
+            android:layout_gravity="center"
             android:visibility="gone" />
     </LinearLayout>
 

@@ -94,7 +94,7 @@ public class RegisterActivity extends AppCompatActivity {
     // Setup Spinner With User Roles
     private void setupSpinner() {
 
-        String[] roles = {"Customer", "Employee", "Manager"};
+        String[] roles = { "Customer", "Employee", "Manager" };
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, roles);
 
@@ -204,7 +204,7 @@ public class RegisterActivity extends AppCompatActivity {
 
     // Send Registration Request Using Volley
     private void performRegister(String name, String email, String phone,
-                                 String password, String role) {
+            String password, String role) {
 
         // Show Loading
         showLoading(true);
@@ -245,16 +245,20 @@ public class RegisterActivity extends AppCompatActivity {
                                 JSONObject user = response.getJSONObject("user");
 
                                 // Create User Session
-                                sessionManager.createSession(user.getInt("id"), user.getString("email"), user.getString("full_name"), user.optString("phone", ""), user.getString("role"), user.optDouble("wallet_balance", 0), user.optString("profile_image", ""));
+                                sessionManager.createSession(user.getInt("id"), user.getString("email"),
+                                        user.getString("full_name"), user.optString("phone", ""),
+                                        user.getString("role"), user.optDouble("wallet_balance", 0),
+                                        user.optString("profile_image", ""));
 
                                 // Show Success Message
-                                Toast.makeText(RegisterActivity.this, "Registration Successful", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(RegisterActivity.this, "Registration Successful", Toast.LENGTH_SHORT)
+                                        .show();
 
                                 // Go To Dashboard
                                 navigateToDashboard();
                             }
 
-                            else {
+                else {
 
                                 // Registration Failed
                                 Toast.makeText(RegisterActivity.this, "Registration Failed", Toast.LENGTH_LONG).show();
@@ -262,7 +266,7 @@ public class RegisterActivity extends AppCompatActivity {
 
                         }
 
-                        catch (JSONException e) {
+                catch (JSONException e) {
 
                             Toast.makeText(RegisterActivity.this, "Server Error", Toast.LENGTH_LONG).show();
                         }
