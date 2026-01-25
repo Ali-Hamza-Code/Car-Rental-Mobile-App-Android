@@ -27,7 +27,7 @@
     <!--Status Colors-->
     <color name="success">#4CAF50</color>
     <color name="success_dark">#388E3C</color>
-    <color name="warning">#FFC107</color>
+    <color name="yallow">#FFC107</color>
     <color name="warning_dark">#FFA000</color>
     <color name="red">#F44336</color>
     <color name="error_dark">#D32F2F</color>

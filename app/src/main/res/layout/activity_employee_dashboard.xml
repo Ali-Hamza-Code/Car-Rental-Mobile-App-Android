@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="@drawable/background"
     android:orientation="vertical">
 
-    <!-- Header -->
+    <!--Header-->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -20,17 +22,19 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Welcome, Employee"
-            android:textColor="@color/white"
+            android:textColor="@color/black"
             android:textSize="20sp"
-            android:textStyle="bold" />
+            android:textStyle="bold|italic"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="@string/employee_dashboard"
-            android:textColor="@color/white"
-            android:alpha="0.8" />
+            android:text="Employee Dashboard"
+            android:alpha="0.8"
+            android:textColor="@color/black"
+            android:textStyle="bold|italic"/>
+
     </LinearLayout>
 
     <ScrollView
@@ -43,7 +47,7 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Stats Cards -->
+            <!--Stats Cards-->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -56,7 +60,7 @@
                     android:layout_marginEnd="8dp"
                     app:cardCornerRadius="12dp"
                     app:cardElevation="2dp"
-                    app:cardBackgroundColor="@color/warning">
+                    app:cardBackgroundColor="@color/yallow">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -70,17 +74,20 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0"
-                            android:textColor="@color/white"
+                            android:textColor="@color/black"
                             android:textSize="32sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold|italic"/>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/pending_bookings"
-                            android:textColor="@color/white"
-                            android:textSize="12sp" />
+                            android:textColor="@color/black"
+                            android:textSize="12sp"
+                            android:textStyle="bold|italic"/>
+
                     </LinearLayout>
+
                 </androidx.cardview.widget.CardView>
 
                 <androidx.cardview.widget.CardView
@@ -90,7 +97,7 @@
                     android:layout_marginStart="8dp"
                     app:cardCornerRadius="12dp"
                     app:cardElevation="2dp"
-                    app:cardBackgroundColor="@color/info">
+                    app:cardBackgroundColor="@color/blue">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -104,18 +111,22 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0"
-                            android:textColor="@color/white"
+                            android:textColor="@color/black"
                             android:textSize="32sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold|italic"/>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/in_progress"
-                            android:textColor="@color/white"
-                            android:textSize="12sp" />
+                            android:text="In Progress"
+                            android:textColor="@color/black"
+                            android:textSize="12sp"
+                            android:textStyle="bold|italic"/>
+
                     </LinearLayout>
+
                 </androidx.cardview.widget.CardView>
+
             </LinearLayout>
 
             <ProgressBar
@@ -124,17 +135,18 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_marginTop="16dp"
-                android:visibility="gone" />
+                android:visibility="gone"/>
 
             <!-- Actions -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:text="@string/quick_actions"
-                android:textColor="@color/text_primary"
+                android:layout_gravity="center"
+                android:text="Quick Actions"
+                android:textColor="@color/black"
                 android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textStyle="bold|italic"/>
 
             <GridLayout
                 android:layout_width="match_parent"
@@ -148,7 +160,7 @@
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
-                    android:background="@drawable/bg_action_button"
+                    android:background="@color/white"
                     android:gravity="center"
                     android:orientation="vertical"
                     android:padding="20dp">
@@ -156,15 +168,16 @@
                     <ImageView
                         android:layout_width="36dp"
                         android:layout_height="36dp"
-                        android:src="@drawable/ic_bookings"
-                        android:tint="@color/blue" />
+                        android:src="@drawable/booking_icon"/>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="@string/assigned_bookings"
-                        android:textColor="@color/text_primary" />
+                        android:text="Assigned Bookings"
+                        android:textColor="@color/black"
+                        android:textStyle="bold|italic"/>
+
                 </LinearLayout>
 
                 <LinearLayout
@@ -173,7 +186,7 @@
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
-                    android:background="@drawable/bg_action_button"
+                    android:background="@color/white"
                     android:gravity="center"
                     android:orientation="vertical"
                     android:padding="20dp">
@@ -181,15 +194,16 @@
                     <ImageView
                         android:layout_width="36dp"
                         android:layout_height="36dp"
-                        android:src="@drawable/ic_car_logo111"
-                        android:tint="@color/orange" />
+                        android:src="@drawable/browse_car_icon"/>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="@string/browse_cars"
-                        android:textColor="@color/text_primary" />
+                        android:text="Browse Cars"
+                        android:textColor="@color/black"
+                        android:textStyle="bold|italic"/>
+
                 </LinearLayout>
 
                 <LinearLayout
@@ -198,7 +212,7 @@
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
-                    android:background="@drawable/bg_action_button"
+                    android:background="@color/white"
                     android:gravity="center"
                     android:orientation="vertical"
                     android:padding="20dp">
@@ -206,15 +220,16 @@
                     <ImageView
                         android:layout_width="36dp"
                         android:layout_height="36dp"
-                        android:src="@drawable/ic_person"
-                        android:tint="@color/text_secondary" />
+                        android:src="@drawable/user_icon"/>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="@string/profile"
-                        android:textColor="@color/text_primary" />
+                        android:text="Profile"
+                        android:textColor="@color/black"
+                        android:textStyle="bold|italic"/>
+
                 </LinearLayout>
 
                 <LinearLayout
@@ -223,7 +238,7 @@
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
-                    android:background="@drawable/bg_action_button"
+                    android:background="@color/white"
                     android:gravity="center"
                     android:orientation="vertical"
                     android:padding="20dp">
@@ -231,19 +246,22 @@
                     <ImageView
                         android:layout_width="36dp"
                         android:layout_height="36dp"
-                        android:src="@drawable/ic_logout"
-                        android:tint="@color/red" />
+                        android:src="@drawable/logout_icon"/>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="@string/logout"
-                        android:textColor="@color/red" />
+                        android:text="Logout"
+                        android:textColor="@color/red"
+                        android:textStyle="bold|italic"/>
+
                 </LinearLayout>
+
             </GridLayout>
 
         </LinearLayout>
+
     </ScrollView>
 
 </LinearLayout>
