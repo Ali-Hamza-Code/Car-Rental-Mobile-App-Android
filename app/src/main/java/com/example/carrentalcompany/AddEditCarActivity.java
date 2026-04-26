@@ -10,26 +10,22 @@ import android.widget.ProgressBar;
 import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.Toast;
-
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
-
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.example.carrentalcompany.helpers.ApiHelper;
 import com.example.carrentalcompany.models.CarType;
-
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Add/Edit Car Activity - Create or update car details (Manager only)
- */
+
+// Add/Edit Car Activity - Create or update car details (Manager only)
+
 public class AddEditCarActivity extends AppCompatActivity {
 
     private Toolbar toolbar;
@@ -80,10 +76,14 @@ public class AddEditCarActivity extends AppCompatActivity {
     }
 
     private void setupToolbar() {
+
         setSupportActionBar(toolbar);
+
         if (getSupportActionBar() != null) {
+
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
+
         toolbar.setNavigationOnClickListener(v -> finish());
     }
 
@@ -96,8 +96,8 @@ public class AddEditCarActivity extends AppCompatActivity {
 
         // Transmission
         String[] transmissions = { "Automatic", "Manual" };
-        ArrayAdapter<String> transAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item,
-                transmissions);
+        ArrayAdapter<String> transAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, transmissions);
+
         transAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         transmissionSpinner.setAdapter(transAdapter);
     }

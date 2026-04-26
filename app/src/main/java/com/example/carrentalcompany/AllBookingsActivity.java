@@ -218,11 +218,13 @@ public class AllBookingsActivity extends AppCompatActivity
     // ------------------ UI Helpers ------------------
 
     private void showLoading(boolean show) {
+
         swipeRefresh.setRefreshing(false); // stop swipe animation
         progressBar.setVisibility(show ? View.VISIBLE : View.GONE);
     }
 
     private void showEmpty(boolean show) {
+
         emptyView.setVisibility(show ? View.VISIBLE : View.GONE);
         bookingsRecycler.setVisibility(show ? View.GONE : View.VISIBLE);
     }
@@ -241,11 +243,15 @@ public class AllBookingsActivity extends AppCompatActivity
 
         // Find current status index
         int currentIndex = 0;
+
         for (int i = 0; i < statuses.length; i++) {
+
             if (statuses[i].equalsIgnoreCase(booking.getStatus())) {
+
                 currentIndex = i;
                 break;
             }
+
         }
 
         new AlertDialog.Builder(this)
